@@ -12,9 +12,71 @@
     font-size: 32px !important;
     box-shadow: 2px 2px 3px #999 !important;
     z-index: 10001 !important;
+    transition: transform 0.3s ease !important;
+}
+.whatsapp-icon a:hover {
+    transform: scale(1.08);
+    color: #FFF !important;
 }
 .my-float{
     margin-top: 8px;
+}
+
+/* Voice Call Agent float icon */
+.voice-agent-icon a {
+    position: fixed !important;
+    width: 50px !important;
+    height: 50px !important;
+    bottom: calc(17% + 62px) !important;
+    right: 2.9% !important;
+    background: linear-gradient(135deg, #ff5722 0%, #ea4723 100%) !important;
+    color: #FFF !important;
+    border-radius: 50px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 24px !important;
+    box-shadow: 2px 2px 3px #999 !important;
+    z-index: 10001 !important;
+    text-decoration: none !important;
+    transition: all 0.3s ease !important;
+}
+.voice-agent-icon a:hover {
+    transform: scale(1.08);
+    box-shadow: 0 4px 12px rgba(234, 71, 35, 0.45), 2px 2px 3px #999 !important;
+    color: #FFF !important;
+}
+.voice-agent-tooltip {
+    position: absolute;
+    right: 60px;
+    background-color: #1f2937;
+    color: #ffffff;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    transform: translateX(8px);
+    pointer-events: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+.voice-agent-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    margin-top: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: transparent transparent transparent #1f2937;
+}
+.voice-agent-icon a:hover .voice-agent-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
 }
 .active>.page-link, .page-link.active {
   background-color: #EA4723!important;
@@ -507,7 +569,7 @@
     .mobile-footer-menu__text { font-size: 14px; }
 }
 @media (max-width:767px) {
-    .whatsapp-icon, .scroll-to-top  { display: none !important;}
+    .whatsapp-icon, .voice-agent-icon, .scroll-to-top  { display: none !important;}
     .mobile-footer-menu__item--center i { top: -125%;}
     .mobile-footer-menu__text { font-size: 13px; }
 }
