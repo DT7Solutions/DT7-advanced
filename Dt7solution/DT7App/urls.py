@@ -10,7 +10,8 @@ urlpatterns = [
     path('', Home , name='home'),
     path('<str:city>/about/', City_About , name='about'),
     path('guntur/about/', About , name='about'),
-    path('llms.txt', TemplateView.as_view(template_name="uifiles/llms.txt", content_type="text/plain"), name='llms.txt'),
+    path('llms.txt', TemplateView.as_view(template_name="uifiles/llms.txt", content_type="text/plain; charset=utf-8"), name='llms.txt'),
+    path('llms-full.txt', TemplateView.as_view(template_name="uifiles/llms.txt", content_type="text/plain; charset=utf-8"), name='llms-full.txt'),
     path('robots.txt', TemplateView.as_view(template_name="uifiles/robots.txt", content_type="text/plain"), name='robots.txt'),
     path('sitemap.xml', TemplateView.as_view(template_name="uifiles/sitemap.xml", content_type="text/xml"), name='sitemap.xml'),
     path('hyderabad/about/', hyd_About, name='about'),
@@ -31,6 +32,8 @@ urlpatterns = [
     path('projectdetails/', Projectdetails , name='projectdetails'),
     path('contact/', Contact , name='contact'),
     path('productshoot/',productshoot , name='productshoot'),
+    path('mobile-app-development/', MobileApplicationDevelopment , name='mobile-app-development'),
+    path('quick-commerce/', QuickCommerce , name='quick-commerce'),
     path('blog/<str:slug>', Blogdetails , name='blog'),
     path('privacypolicy', Privacypolicy , name='privacypolicy'),
     path('termsandconditions/', Termsandconditions , name='termsandconditions'),
@@ -44,5 +47,7 @@ urlpatterns = [
     path('rss/', rss , name='rss'),
 
     path("set-location/", set_location, name="set_location"),
+    path("api/track-visitor/", track_visitor_api, name="track_visitor_api"),
 ]
+
 

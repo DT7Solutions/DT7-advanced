@@ -19,6 +19,7 @@
     <meta name="author" content="DT7Agency">
     <meta name="publisher" content="DT7Agency">
     <meta name="robots" content="index, follow">
+    <link rel="alternate" type="text/markdown" href="https://dt7.agency/llms.txt" title="llms.txt">
 
     <!-- favicons -->
     <link rel="apple-touch-icon" sizes="180x180" href="{% static 'assets/images/favicons/dt7-132x132.png' %}">
@@ -27,14 +28,16 @@
     <link rel="manifest" href="{% static 'assets/images/favicons/site.webmanifest'%}">
 
     <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz@9..40&display=swap">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz@9..40&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap">
     <link rel="stylesheet" href="https://cdn.linearicons.com/free/1.0.0/icon-font.min.css">
 
-    <!-- Critical CSS (preload) -->
-    <link rel="preload" href="{% static 'assets/vendors/bootstrap/css/bootstrap.min.css' %}" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <link rel="preload" href="{% static 'assets/css/digihub.css' %}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="{% static 'assets/vendors/bootstrap/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/css/digihub.css' %}?v=large553">
+    <link rel="stylesheet" href="{% static 'assets/css/custom.css' %}">
+
 
     <!-- Non-critical CSS (deferred) -->
     <link rel="stylesheet" href="{% static 'assets/vendors/bootstrap-select/bootstrap-select.min.css' %}" media="print" onload="this.media='all'">
@@ -72,9 +75,10 @@
 
     <!-- Preloader Start -->
     <div class="preloader">
-       <img class="preloader__image" src="{% static 'assets/images/logoblack.png' %}" alt="DT7Agency Logo - Digital Marketing and Web Development Company" title="DT7Agency | Leading Digital Marketing and Web Development Company">
+       <img class="preloader__image" src="{% static 'assets/images/preloader.gif' %}" alt="DT7Agency Preloader" title="DT7Agency | Leading Digital Marketing and Web Development Company">
     </div>
     <!-- Preloader End -->
+
 
     <div class="page-wrapper">
 
@@ -95,15 +99,16 @@
                         <li><a class="nav-btn {% if navbar == 'About' %} active {% endif %}" href="/{{ city }}/about/" title="Learn more About DT7.Agency"> About </a></li>
                         <li class="dropdown"><a class="nav-btn {% if navbar == 'Solutions' %} active {% endif %}" href="/solutions/" title="Explore Our Solutions">Solutions</a>
                             <ul>
-                                <li><a href="/digital-marketing-services-in-guntur/" title="Digital Promotions Services">Digital Promotions</a></li>
-                                <li><a href="/websitedesign/" title="Professional Web Design Services">Web Design</a></li>
-                                <li><a href="/brandidentity/" title="Build Your Brand Identity">Brand Identity</a></li>
-                                <li><a href="/paidadvertising/" title="Paid Advertising Campaigns">Paid Advertising</a></li>
-                                <li><a href="/whatsAppPromotion/" title="WhatsApp Promotion Services">WhatsApp Promotion</a></li>
-                                <li><a href="/emailMarketing/" title="Email Marketing Services">Email Marketing</a></li>
-                                <li><a href="/ecommerceListing/" title="Ecommerce Product Listing Services">Ecommerce Listing</a></li>
+                                <li><a href="/brandidentity/" title="Branding Services">Branding</a></li>
+                                <li><a href="/digital-marketing-services-in-guntur/" title="Digital Marketing Services">Digital Marketing</a></li>
+                                <li><a href="/whatsAppPromotion/" title="WhatsApp Marketing Services">WhatsApp Marketing</a></li>
+                                <li><a href="/websitedesign/" title="Design & Development Services">Design & Development</a></li>
+                                <li><a href="/mobile-app-development/" title="Mobile Application Development Services">Mobile Application Development</a></li>
                                 <li><a href="/unbeatable-local-seo-services-in-guntur-best-provider/" title="SEO Optimization Services">SEO Optimization</a></li>
-                                <li><a href="/productshoot/" title="Professional Product Shoot Services">Productshoot</a></li>
+                                <li><a href="/productshoot/" title="Product & Video Shoot Services">Product & Video Shoot</a></li>
+                                <li><a href="/ecommerceListing/" title="3PL Listing Services">3PL Listing</a></li>
+                                <li><a href="/quick-commerce/" title="Quick Commerce Services">Quick Commerce</a></li>
+                                <li><a href="/paidadvertising/" title="Performance Marketing Campaigns">Performance Marketing</a></li>
                             </ul>
                         </li>
                         <li><a class="nav-btn {% if navbar == 'Blog' %} active {% endif %}" href="/blog/" title="Read Our Latest Blogs">Blogs</a></li>
@@ -116,7 +121,7 @@
                             <span class="mobile-nav__toggler-bars"></span>
                             <span class="mobile-nav__toggler-bars"></span>
                         </button>
-                        <a href="/contact/" type="button" class="main-menu-one__btn digihub-btn digihub-btn--secondary" data-bs-toggle="modal" data-bs-target="#exampleModal" title="Get in Touch with DT7.Agency - Contact Us">Get In Touch <span></span><span></span><span></span><span></span></a> 
+                        <a href="/contact/" type="button" class="main-menu-one__btn digihub-btn digihub-btn--secondary" data-bs-toggle="modal" data-bs-target="#exampleModal" title="Enquiry Now - DT7.Agency">Enquiry Now <span></span><span></span><span></span><span></span></a> 
                     </div>
                 </div>
             </nav>
@@ -185,31 +190,34 @@
                             <h3 class="footer-one__title">Solutions</h3>
                             <ul class="footer-one__link-list">
                                 <li class="footer-one__link-item">
-                                    <a href="/digital-marketing-services-in-guntur/" class="footer-one__link" title="Digital Promotions Services">Digital Promotions</a>
+                                    <a href="/brandidentity/" class="footer-one__link" title="Branding Services">Branding</a>
                                 </li>
                                 <li class="footer-one__link-item">
-                                    <a href="/websitedesign/" class="footer-one__link" title="Professional Web Design Services">Web Design</a>
+                                    <a href="/digital-marketing-services-in-guntur/" class="footer-one__link" title="Digital Marketing Services">Digital Marketing</a>
                                 </li>
                                 <li class="footer-one__link-item">
-                                    <a href="/brandidentity/" class="footer-one__link" title="Build Your Brand Identity">Brand Identity</a>
+                                    <a href="/whatsAppPromotion/" class="footer-one__link" title="WhatsApp Marketing Services">WhatsApp Marketing</a>
                                 </li>
                                 <li class="footer-one__link-item">
-                                    <a href="/paidadvertising/" class="footer-one__link" title="Paid Advertising Campaigns">Paid Advertising</a>
+                                    <a href="/websitedesign/" class="footer-one__link" title="Design & Development Services">Design & Development</a>
                                 </li>
                                 <li class="footer-one__link-item">
-                                    <a href="/whatsAppPromotion/" class="footer-one__link" title="WhatsApp Promotion Services">WhatsApp Promotion</a>
-                                </li>
-                                <li class="footer-one__link-item">
-                                    <a href="/emailMarketing/" class="footer-one__link" title="Email Marketing Services">Email Marketing</a>
-                                </li>
-                                <li class="footer-one__link-item">
-                                    <a href="/ecommerceListing/" class="footer-one__link" title="Ecommerce Product Listing Services">Ecommerce Listing</a>
+                                    <a href="/mobile-app-development/" class="footer-one__link" title="Mobile Application Development Services">Mobile Application Development</a>
                                 </li>
                                 <li class="footer-one__link-item">
                                     <a href="/unbeatable-local-seo-services-in-guntur-best-provider/" class="footer-one__link" title="SEO Optimization Services">SEO Optimization</a>
                                 </li>
                                 <li class="footer-one__link-item">
-                                    <a href="/productshoot/" class="footer-one__link" title="Professional Product Shoot Services">Productshoot</a>
+                                    <a href="/productshoot/" class="footer-one__link" title="Product & Video Shoot Services">Product & Video Shoot</a>
+                                </li>
+                                <li class="footer-one__link-item">
+                                    <a href="/ecommerceListing/" class="footer-one__link" title="3PL Listing Services">3PL Listing</a>
+                                </li>
+                                <li class="footer-one__link-item">
+                                    <a href="/quick-commerce/" class="footer-one__link" title="Quick Commerce Services">Quick Commerce</a>
+                                </li>
+                                <li class="footer-one__link-item">
+                                    <a href="/paidadvertising/" class="footer-one__link" title="Performance Marketing Campaigns">Performance Marketing</a>
                                 </li>
                             </ul>
                         </div>
@@ -342,7 +350,9 @@
             </a>
         </div>
     </div>
-    <!-- End Mobile Footer Menu -->
+    <!-- Cookies Consent & Visitor Analytics Tracker -->
+    {% include 'uifiles/cookie_tracker.html' %}
+    {% include 'uifiles/enquiry_modal.html' %}
 
     <!-- Scroll to top -->
     <a href="#" data-target="html" class="scroll-to-target scroll-to-top" title="Scroll to top" aria-label="Scroll to top">
@@ -376,10 +386,12 @@
     <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
 
     <!-- template js -->
-    <script src="{% static 'assets/js/digihub.js' %}"></script>
+    <script src="{% static 'assets/js/digihub.js' %}?v=3s"></script>
     <script src="{% static 'assets/js/Contact.js' %}"></script>
+    <script src="{% static 'assets/js/anti_spam.js' %}" defer></script>
     <!-- Geo Location -->
     <script src="{% static 'assets/js/location.js' %}" defer></script>
+
     <script src="{% static 'assets/js/jobapplication.js' %}"></script>
     <script>
         // Check if the URL contains a success message parameter
@@ -519,8 +531,9 @@
                 });
             }
         });
-    </script>
-
+    <!-- Cookies Consent & Visitor Analytics Tracker -->
+    {% include 'uifiles/cookie_tracker.html' %}
 </body>
+
 
 </html>

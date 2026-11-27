@@ -1,9 +1,14 @@
+{% extends 'uifiles/base.html' %}
+{% load static %}
+
+{% block meta %}
 <title>Best Digital Marketing Agency in Guntur | DT7 Agency</title>
 <meta name="description" content="DT7.Agency, the best  digital marketing agency in Guntur, offers web design, branding, paid ads, WhatsApp & email marketing. Hire the best today!">
 <meta name="keywords" content="best digital marketing agency near me, digital marketing in guntur">
+<link rel="preload" as="image" href="{% static 'assets/images/slider/hero-one.webp' %}" fetchpriority="high">
+{% endblock %}
 
-{% extends 'uifiles/base.html' %}
-{% load static %}
+
 {% block content %}
     
         <!-- Main Slider Start -->
@@ -23,8 +28,17 @@
                             <div class="main-slider__btn-group wow animated fadeInUp" data-wow-delay="0.3s" data-wow-duration="1500ms">
                                 <a href="{% if city.lower == 'hyderabad' %}/hyderabad/about/{% elif city.lower == 'vijayawada' %}/guntur/about/{% else %}/guntur/about/{% endif %}" class="digihub-btn digihub-btn--primary" title="Learn more about DT7Agency services">Learn More</a>
                                 <!-- <a href="https://www.youtube.com/watch?v=CbP5Oku3MuM" class=" main-slider__border-btn digihub-btn digihub-btn--border-two video-popup d-lg-block d-none" title="Watch DT7Agency video">Watch Our Video</a> -->
-                                <a href="{% static 'assets/videos/dt7agency-popup-video.mp4' %}" class="main-slider__border-btn digihub-btn digihub-btn--border-two video-popup d-lg-block d-none" title="Watch DT7Agency video"> Watch Our Video </a>
+                                <a href="#video-modal" class="main-slider__border-btn digihub-btn digihub-btn--border-two video-popup d-lg-block d-none" title="Watch DT7Agency video"> Watch Our Video </a>
                             </div>
+
+                            <!-- Video Popup Modal -->
+                            <div id="video-modal" class="mfp-hide" style="max-width: 850px; margin: 0 auto; padding: 0; background: transparent; text-align: center; border-radius: 12px; overflow: hidden; position: relative;">
+                                <video controls playsinline style="width: 100%; height: auto; display: block; border-radius: 12px; outline: none; background: #000; box-shadow: 0 10px 30px rgba(0,0,0,0.5);">
+                                    <source src="{% static 'assets/videos/dt7agency-popup-video.mp4' %}" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+
                         </div>
                     </div>
                 </div>
@@ -32,13 +46,13 @@
             <!-- Banner Slider -->
             <div class="main-slider__carousel digihub-owl__carousel owl-carousel owl-theme" data-owl-options='{"items": 1,"margin": 0,"loop": true,"smartSpeed": 700,"animateOut": "fadeOut","autoplayTimeout": 5000, "nav": false,"dots": false,"autoplay": true}'>
                 <div class="item">
-                    <div class="main-slider__image" style="background-image: url(../../static/assets/images/slider/hero-one.webp);" title="Grow Your Brand With Our Creative Marketing Solutions" alt="Grow Your Brand With Our Creative Marketing Solutions"></div>
+                    <div class="main-slider__image" style="background-image: url('{% static 'assets/images/slider/hero-one.webp' %}');" title="Grow Your Brand With Our Creative Marketing Solutions" alt="Grow Your Brand With Our Creative Marketing Solutions"></div>
                 </div>
                 <div class="item">
-                    <div class="main-slider__image" style="background-image: url(../../static/assets/images/slider/hero-two.webp);" title="We Create Your Business Growth Strategies" alt="We Create Your Business Growth Strategies"></div>
+                    <div class="main-slider__image" style="background-image: url('{% static 'assets/images/slider/hero-two.webp' %}');" title="We Create Your Business Growth Strategies" alt="We Create Your Business Growth Strategies"></div>
                 </div>
                 <div class="item">
-                    <div class="main-slider__image" style="background-image: url(../../static/assets/images/slider/hero-three.webp);" title="Unleashing the Power of Online Marketing: Impact & Innovation" alt="Unleashing the Power of Online Marketing: Impact & Innovation"></div>
+                    <div class="main-slider__image" style="background-image: url('{% static 'assets/images/slider/hero-three.webp' %}');" title="Unleashing the Power of Online Marketing: Impact & Innovation" alt="Unleashing the Power of Online Marketing: Impact & Innovation"></div>
                 </div>
             </div>
             <!-- Slider Shapes -->
@@ -81,188 +95,146 @@
             <div class="container">
                 <div class="service-one__sec-title sec-title wow animated fadeIn" data-wow-delay="0.1s" data-wow-duration="1500ms">
                     <p class="sec-title__top">EXPLORE OUR SOLUTIONS</p>
-                    <h2 class="service-one__heading sec-title__heading mb-3">7 Essential Solutions <br> We Offer </h2>
+                    <h2 class="service-one__heading sec-title__heading mb-3">Essential Solutions <br> We Offer </h2>
                 </div>
 
+                <!-- 1. Branding -->
                 <div class="service-one__item hover-item container-fluid">
                     <div class="row">
                         <div class="col-lg-4 wow animated fadeInUp" data-wow-delay="0.1s" data-wow-duration="1500ms">
                             <div class="service-one__img-box">
-                                <span class="service-one__icon icon-marketing-2" title="Digital Promotions Solutions"></span>
-                                <h3 class="service-one__title" title="Digital Promotions Solutions">Digital Promotions</h3>
+                                <span class="service-one__icon icon-search" title="Branding Solutions"></span>
+                                <h3 class="service-one__title" title="Branding Solutions">Branding</h3>
                             </div>
                         </div>
                         <div class="col-xl-6 col-lg-5 wow animated fadeInUp" data-wow-delay="0.3s" data-wow-duration="1500ms">
                             <div class="service-one__text-box">
-                                <p class="service-one__text">DT7.Agency is here to help businesses shine in the digital world. With our expert marketing services, we make it easier for companies of all sizes to connect with their customers and grow online</p>
+                                <p class="service-one__text">DT7.Agency knows that every business tells its own story, and we help shape that story into a powerful brand identity. With our creative approach we work to make vision come alive, so you can stand out in a marketplace.</p>
                             </div>
                         </div>
                         <div class="col-xl-2 col-lg-3 wow animated fadeInUp" data-wow-delay="0.5s" data-wow-duration="1500ms">
                             <div class="service-one__btn-box">
-                                <a href="/digital-marketing-services-in-guntur/" class="digihub-btn digihub-btn--border-one" title="Read More About Digital Promotions Solutions">READ MORE <span></span><span></span><span></span><span></span></a>
+                                <a href="/brandidentity/" class="digihub-btn digihub-btn--border-one" title="Read More About Branding Solutions">READ MORE <span></span><span></span><span></span><span></span></a>
                             </div>
                         </div>
                         <div class="hover-item__box">
-                            <img loading="lazy" src="{% static 'assets/images/about/digital promotions icon.png' %}" alt="Digital Promotions Solutions - DT7 Agency" title="Digital Promotions Solutions - DT7 Agency" class=" hover-item__box-img">
+                            <img loading="lazy" src="{% static 'assets/images/about/vectorbrand.png' %}" alt="Branding Solutions - DT7 Agency" title="Branding Solutions - DT7 Agency" class="hover-item__box-img">
                         </div>
                     </div>
                 </div>
 
-                <div class="service-one__item  hover-item container-fluid">
-                    <div class="row">
-                        <div class="col-lg-4 wow animated fadeInUp" data-wow-delay="0.1s" data-wow-duration="1500ms">
-                            <div class="service-one__img-box">
-                                <span class="service-one__icon icon-connection" title="Web Design(UX/UI) Solutions"></span>
-                                <h3 class="service-one__title" title="Web Design(UX/UI) Solutions">Web Design(UX/UI)</h3>
-                            </div>
-                        </div>
-                        <div class="col-xl-6 col-lg-5 wow animated fadeInUp" data-wow-delay="0.3s" data-wow-duration="1500ms">
-                            <div class="service-one__text-box">
-                                <p class="service-one__text">DT7.Agency is here to help your business shine online with our web design and development services. Whether you're a small startup or a big company, we create stunning websites that attract customers and make them feel at home.</p>
-                            </div>
-                        </div>
-                        <div class="col-xl-2 col-lg-3 wow animated fadeInUp" data-wow-delay="0.5s" data-wow-duration="1500ms">
-                            <div class="service-one__btn-box">
-                                <a href="/websitedesign/" class="digihub-btn digihub-btn--border-one" title="Read More About Web Design(UI/UX) Solutions">READ MORE <span></span><span></span><span></span><span></span></a>
-                            </div>
-                        </div>
-                        <div class="hover-item__box">
-                            <img loading="lazy" src="{% static 'assets/images/about/web design icon.png' %}" alt="Web Design(UI/UX) Solutions - DT7 Agency" title="Web Design(UI/UX) Solutions - DT7 Agency" class="hover-item__box-img">
-                        </div>
-                    </div>
-                </div>
-
-                <div class="service-one__item hover-item  container-fluid">
-                    <div class="row">
-                        <div class="col-lg-4 wow animated fadeInUp" data-wow-delay="0.1s" data-wow-duration="1500ms">
-                            <div class="service-one__img-box">
-                                <span class="service-one__icon icon-search" title="Brand Identity Solutions"></span>
-                                <h3 class="service-one__title" title="Brand Identity Solutions">Brand Identity</h3>
-                            </div>
-                        </div>
-                        <div class="col-xl-6 col-lg-5 wow animated fadeInUp" data-wow-delay="0.3s" data-wow-duration="1500ms">
-                            <div class="service-one__text-box">
-                                <p class="service-one__text">DT7.Agency knows that every business tells its own story, and we help shape that story into a powerful brand identity. With our creative approach we work to make vision come alive, so you can stand out in a marketplace</p>
-                            </div>
-                        </div>
-                        <div class="col-xl-2 col-lg-3 wow animated fadeInUp" data-wow-delay="0.5s" data-wow-duration="1500ms">
-                            <div class="service-one__btn-box">
-                                <a href="/brandidentity/" class="digihub-btn digihub-btn--border-one" title="Read More About Brand Identity Solutions">READ MORE <span></span><span></span><span></span><span></span></a>
-                            </div>
-                        </div>
-                        <div class="hover-item__box">
-                            <img loading="lazy" src="{% static 'assets/images/about/vectorbrand.png' %}" alt="Brand Identity Solutions - DT7 Agency" title="Brand Identity Solutions - DT7 Agency" class=" hover-item__box-img">
-                        </div>
-                    </div>
-                </div>
-
+                <!-- 2. Digital Marketing -->
                 <div class="service-one__item hover-item container-fluid">
                     <div class="row">
                         <div class="col-lg-4 wow animated fadeInUp" data-wow-delay="0.1s" data-wow-duration="1500ms">
                             <div class="service-one__img-box">
-                                <span class="service-one__icon icon-content-marketing" title="Paid Advertising Solutions"></span>
-                                <h3 class="service-one__title" title="Paid Advertising Solutions">Paid Advertising</h3>
+                                <span class="service-one__icon icon-marketing-2" title="Digital Marketing Solutions"></span>
+                                <h3 class="service-one__title" title="Digital Marketing Solutions">Digital Marketing</h3>
                             </div>
                         </div>
                         <div class="col-xl-6 col-lg-5 wow animated fadeInUp" data-wow-delay="0.3s" data-wow-duration="1500ms">
                             <div class="service-one__text-box">
-                                <p class="service-one__text">DT7.Agency offers paid advertising services that help businesses shine in a crowded market. We understand the challenges you face, and our goal is to create ads that not only grab attention but also bring real results for your company. </p>
+                                <p class="service-one__text">DT7.Agency is here to help businesses shine in the digital world. With our expert marketing services, we make it easier for companies of all sizes to connect with their customers and grow online.</p>
                             </div>
                         </div>
                         <div class="col-xl-2 col-lg-3 wow animated fadeInUp" data-wow-delay="0.5s" data-wow-duration="1500ms">
                             <div class="service-one__btn-box">
-                                <a href="/paidadvertising/" class="digihub-btn digihub-btn--border-one" title="Read More About Paid Advertising Solutions">READ MORE <span></span><span></span><span></span><span></span></a>
+                                <a href="/digital-marketing-services-in-guntur/" class="digihub-btn digihub-btn--border-one" title="Read More About Digital Marketing Solutions">READ MORE <span></span><span></span><span></span><span></span></a>
                             </div>
                         </div>
                         <div class="hover-item__box">
-                            <img loading="lazy" src="{% static 'assets/images/about/marketingvector.png' %}" alt="Paid Advertising Solutions - DT7 Agency" title="Paid Advertising Solutions - DT7 Agency" class=" hover-item__box-img">
+                            <img loading="lazy" src="{% static 'assets/images/about/digital promotions icon.png' %}" alt="Digital Marketing Solutions - DT7 Agency" title="Digital Marketing Solutions - DT7 Agency" class="hover-item__box-img">
                         </div>
                     </div>
                 </div>
 
-                <div class="service-one__item  hover-item container-fluid">
+                <!-- 3. Whatsapp Marketing -->
+                <div class="service-one__item hover-item container-fluid">
                     <div class="row">
                         <div class="col-lg-4 wow animated fadeInUp" data-wow-delay="0.1s" data-wow-duration="1500ms">
                             <div class="service-one__img-box">
-                                <span class="service-one__icon icon-chat-message" title="WhatsappPromotion Solutions"></span>
-                                <h3 class="service-one__title" title="WhatsappPromotion Solutions">WhatsApp Promotion</h3>
+                                <span class="service-one__icon icon-chat-message" title="WhatsApp Marketing Solutions"></span>
+                                <h3 class="service-one__title" title="WhatsApp Marketing Solutions">WhatsApp Marketing</h3>
                             </div>
                         </div>
                         <div class="col-xl-6 col-lg-5 wow animated fadeInUp" data-wow-delay="0.3s" data-wow-duration="1500ms">
                             <div class="service-one__text-box">
-                                <p class="service-one__text">DT7.Agency is here to help businesses connect with their customers in a fun and way through WhatsApp marketing. With our services, you can send messages that grab attention and keep your audience engaged, making it simple for your business to grow and thrive! </p>
+                                <p class="service-one__text">DT7.Agency is here to help businesses connect with their customers in a fun and effective way through WhatsApp marketing. Send messages that grab attention and keep your audience engaged!</p>
                             </div>
                         </div>
                         <div class="col-xl-2 col-lg-3 wow animated fadeInUp" data-wow-delay="0.5s" data-wow-duration="1500ms">
                             <div class="service-one__btn-box">
-                                <a href="/whatsAppPromotion/" class="digihub-btn digihub-btn--border-one" title="Read More About WhatsappPromotion Solutions">READ MORE <span></span><span></span><span></span><span></span></a>
+                                <a href="/whatsAppPromotion/" class="digihub-btn digihub-btn--border-one" title="Read More About WhatsApp Marketing Solutions">READ MORE <span></span><span></span><span></span><span></span></a>
                             </div>
                         </div>
                         <div class="hover-item__box">
-                            <img loading="lazy" src="{% static 'assets/images/about/whatsappicon.png' %}" alt="WhatsappPromotion Solutions - DT7 Agency" title="WhatsappPromotion Solutions - DT7 Agency" class=" hover-item__box-img">
+                            <img loading="lazy" src="{% static 'assets/images/about/whatsappicon.png' %}" alt="WhatsApp Marketing Solutions - DT7 Agency" title="WhatsApp Marketing Solutions - DT7 Agency" class="hover-item__box-img">
                         </div>
                     </div>
                 </div>
 
-                <div class="service-one__item  hover-item container-fluid">
+                <!-- 4. Design & Development -->
+                <div class="service-one__item hover-item container-fluid">
                     <div class="row">
                         <div class="col-lg-4 wow animated fadeInUp" data-wow-delay="0.1s" data-wow-duration="1500ms">
                             <div class="service-one__img-box">
-                                <span class="service-one__icon icon-report-business" title="Email Marketing Solutions"></span>
-                                <h3 class="service-one__title" title="Email Marketing Solutions">Email Marketing</h3>
+                                <span class="service-one__icon icon-connection" title="Design & Development Solutions"></span>
+                                <h3 class="service-one__title" title="Design & Development Solutions">Design & Development</h3>
                             </div>
                         </div>
                         <div class="col-xl-6 col-lg-5 wow animated fadeInUp" data-wow-delay="0.3s" data-wow-duration="1500ms">
                             <div class="service-one__text-box">
-                                <p class="service-one__text">At DT7.Agency, we know that every business has a unique story to tell. Our email marketing services are designed to help you with your audience in a meaningful way, ensuring your message reaches the right people at just the right time.</p>
+                                <p class="service-one__text">DT7.Agency is here to help your business shine online with our design and development services. We create stunning websites and digital platforms that attract customers and drive business growth.</p>
                             </div>
                         </div>
                         <div class="col-xl-2 col-lg-3 wow animated fadeInUp" data-wow-delay="0.5s" data-wow-duration="1500ms">
                             <div class="service-one__btn-box">
-                                <a href="/emailMarketing/" class="digihub-btn digihub-btn--border-one" title="Read More About Email Marketing Solutions">READ MORE <span></span><span></span><span></span><span></span></a>
+                                <a href="/websitedesign/" class="digihub-btn digihub-btn--border-one" title="Read More About Design & Development Solutions">READ MORE <span></span><span></span><span></span><span></span></a>
                             </div>
                         </div>
                         <div class="hover-item__box">
-                            <img loading="lazy" src="{% static 'assets/images/about/emailicon.png' %}" alt="Email Marketing Solutions - DT7 Agency" title="Email Marketing Solutions - DT7 Agency" class=" hover-item__box-img">
+                            <img loading="lazy" src="{% static 'assets/images/about/web design icon.png' %}" alt="Design & Development Solutions - DT7 Agency" title="Design & Development Solutions - DT7 Agency" class="hover-item__box-img">
                         </div>
                     </div>
                 </div>
 
-                <div class="service-one__item hover-item  container-fluid">
+                <!-- 5. Mobile Application Development -->
+                <div class="service-one__item hover-item container-fluid">
                     <div class="row">
                         <div class="col-lg-4 wow animated fadeInUp" data-wow-delay="0.1s" data-wow-duration="1500ms">
                             <div class="service-one__img-box">
-                                <span class="service-one__icon icon-online-shop" title="Ecommerce Listing Solutions"></span>
-                                <h3 class="service-one__title" title="Ecommerce Listing Solutions">Ecommerce Listing</h3>
+                                <span class="service-one__icon fas fa-mobile-alt" title="Mobile Application Development Solutions"></span>
+                                <h3 class="service-one__title" title="Mobile Application Development Solutions">Mobile Application Development</h3>
                             </div>
                         </div>
                         <div class="col-xl-6 col-lg-5 wow animated fadeInUp" data-wow-delay="0.3s" data-wow-duration="1500ms">
                             <div class="service-one__text-box">
-                                <p class="service-one__text">Experience listing success in the ever-evolving world of ecommerce with our tailored solutions designed to drive growth and enhance customer retention.</p>
+                                <p class="service-one__text">DT7.Agency builds powerful, intuitive iOS and Android mobile applications tailored to transform your digital strategy and deliver exceptional user experience on mobile platforms.</p>
                             </div>
                         </div>
                         <div class="col-xl-2 col-lg-3 wow animated fadeInUp" data-wow-delay="0.5s" data-wow-duration="1500ms">
                             <div class="service-one__btn-box">
-                                <a href="/ecommerceListing/" class="digihub-btn digihub-btn--border-one" title="Read More About Ecommerce Listing Solutions">READ MORE <span></span><span></span><span></span><span></span></a>
+                                <a href="/mobile-app-development/" class="digihub-btn digihub-btn--border-one" title="Read More About Mobile Application Development Solutions">READ MORE <span></span><span></span><span></span><span></span></a>
                             </div>
                         </div>
                         <div class="hover-item__box">
-                            <img loading="lazy" src="{% static 'assets/images/about/mobilevector.png' %}" alt="Ecommerce Listing Solutions - DT7 Agency" title="Digital Promotions Solutions - DT7 Agency" class=" hover-item__box-img">
+                            <img loading="lazy" src="{% static 'assets/images/about/mobile-app-icon-v2.png' %}?v=2" alt="Mobile Application Development Solutions - DT7 Agency" title="Mobile Application Development Solutions - DT7 Agency" class="hover-item__box-img">
                         </div>
                     </div>
                 </div>
 
-                <div class="service-one__item hover-item  container-fluid">
+                <!-- 6. SEO Optimization -->
+                <div class="service-one__item hover-item container-fluid">
                     <div class="row">
                         <div class="col-lg-4 wow animated fadeInUp" data-wow-delay="0.1s" data-wow-duration="1500ms">
                             <div class="service-one__img-box">
                                 <span class="service-one__icon icon-browser" title="SEO Optimization Solutions"></span>
-                                <h3 class="service-one__title" title="SEO Optimization Solutions">Seo Optimization</h3>
+                                <h3 class="service-one__title" title="SEO Optimization Solutions">SEO Optimization</h3>
                             </div>
                         </div>
                         <div class="col-xl-6 col-lg-5 wow animated fadeInUp" data-wow-delay="0.3s" data-wow-duration="1500ms">
                             <div class="service-one__text-box">
-                                <p class="service-one__text">DT7.Agency understands how important it is for businesses to be seen online. With our SEO Optimization services, we help your website climb the search engine ranks, making it easier for customers to find you and choose products or services.</p>
+                                <p class="service-one__text">DT7.Agency understands how important it is for businesses to be seen online. With our SEO Optimization services, we help your website climb search engine ranks, making it easier for customers to find you.</p>
                             </div>
                         </div>
                         <div class="col-xl-2 col-lg-3 wow animated fadeInUp" data-wow-delay="0.5s" data-wow-duration="1500ms">
@@ -271,7 +243,107 @@
                             </div>
                         </div>
                         <div class="hover-item__box">
-                            <img loading="lazy" src="{% static 'assets/images/about/seoicon.png' %}" alt="SEO Optimization Solutions - DT7 Agency" title="SEO Optimization Solutions - DT7 Agency" class=" hover-item__box-img">
+                            <img loading="lazy" src="{% static 'assets/images/about/seoicon.png' %}" alt="SEO Optimization Solutions - DT7 Agency" title="SEO Optimization Solutions - DT7 Agency" class="hover-item__box-img">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7. Product & Video Shoot -->
+                <div class="service-one__item hover-item container-fluid">
+                    <div class="row">
+                        <div class="col-lg-4 wow animated fadeInUp" data-wow-delay="0.1s" data-wow-duration="1500ms">
+                            <div class="service-one__img-box">
+                                <span class="service-one__icon fas fa-video" title="Product & Video Shoot Solutions"></span>
+                                <h3 class="service-one__title" title="Product & Video Shoot Solutions">Product & Video Shoot</h3>
+                            </div>
+                        </div>
+                        <div class="col-xl-6 col-lg-5 wow animated fadeInUp" data-wow-delay="0.3s" data-wow-duration="1500ms">
+                            <div class="service-one__text-box">
+                                <p class="service-one__text">DT7.Agency brings professional product photography and commercial video production services to bring your products to life with high-definition visuals and compelling media.</p>
+                            </div>
+                        </div>
+                        <div class="col-xl-2 col-lg-3 wow animated fadeInUp" data-wow-delay="0.5s" data-wow-duration="1500ms">
+                            <div class="service-one__btn-box">
+                                <a href="/productshoot/" class="digihub-btn digihub-btn--border-one" title="Read More About Product & Video Shoot Solutions">READ MORE <span></span><span></span><span></span><span></span></a>
+                            </div>
+                        </div>
+                        <div class="hover-item__box">
+                            <img loading="lazy" src="{% static 'assets/images/about/productshootvector.png' %}" alt="Product & Video Shoot Solutions - DT7 Agency" title="Product & Video Shoot Solutions - DT7 Agency" class="hover-item__box-img">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 8. 3PL Listing -->
+                <div class="service-one__item hover-item container-fluid">
+                    <div class="row">
+                        <div class="col-lg-4 wow animated fadeInUp" data-wow-delay="0.1s" data-wow-duration="1500ms">
+                            <div class="service-one__img-box">
+                                <span class="service-one__icon fas fa-boxes" title="3PL Listing Solutions"></span>
+                                <h3 class="service-one__title" title="3PL Listing Solutions">3PL Listing</h3>
+                            </div>
+                        </div>
+                        <div class="col-xl-6 col-lg-5 wow animated fadeInUp" data-wow-delay="0.3s" data-wow-duration="1500ms">
+                            <div class="service-one__text-box">
+                                <p class="service-one__text">Streamline your third-party logistics and product listings with tailored e-commerce cataloging, inventory synchronization, and marketplace listing solutions.</p>
+                            </div>
+                        </div>
+                        <div class="col-xl-2 col-lg-3 wow animated fadeInUp" data-wow-delay="0.5s" data-wow-duration="1500ms">
+                            <div class="service-one__btn-box">
+                                <a href="/ecommerceListing/" class="digihub-btn digihub-btn--border-one" title="Read More About 3PL Listing Solutions">READ MORE <span></span><span></span><span></span><span></span></a>
+                            </div>
+                        </div>
+                        <div class="hover-item__box">
+                            <img loading="lazy" src="{% static 'assets/images/about/3pl-listing-icon-v2.png' %}?v=2" alt="3PL Listing Solutions - DT7 Agency" title="3PL Listing Solutions - DT7 Agency" class="hover-item__box-img">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 9. Quick Commerce -->
+                <div class="service-one__item hover-item container-fluid">
+                    <div class="row">
+                        <div class="col-lg-4 wow animated fadeInUp" data-wow-delay="0.1s" data-wow-duration="1500ms">
+                            <div class="service-one__img-box">
+                                <span class="service-one__icon icon-report-business" title="Quick Commerce Solutions"></span>
+                                <h3 class="service-one__title" title="Quick Commerce Solutions">Quick Commerce</h3>
+                            </div>
+                        </div>
+                        <div class="col-xl-6 col-lg-5 wow animated fadeInUp" data-wow-delay="0.3s" data-wow-duration="1500ms">
+                            <div class="service-one__text-box">
+                                <p class="service-one__text">Scale your brand on quick commerce channels (Blinkit, Zepto, Instamart) with optimized product cataloging, fast dark-store onboarding, and high-speed sales listing solutions.</p>
+                            </div>
+                        </div>
+                        <div class="col-xl-2 col-lg-3 wow animated fadeInUp" data-wow-delay="0.5s" data-wow-duration="1500ms">
+                            <div class="service-one__btn-box">
+                                <a href="/quick-commerce/" class="digihub-btn digihub-btn--border-one" title="Read More About Quick Commerce Solutions">READ MORE <span></span><span></span><span></span><span></span></a>
+                            </div>
+                        </div>
+                        <div class="hover-item__box">
+                            <img loading="lazy" src="{% static 'assets/images/about/emailicon.png' %}" alt="Quick Commerce Solutions - DT7 Agency" title="Quick Commerce Solutions - DT7 Agency" class="hover-item__box-img">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 10. Performance Marketing -->
+                <div class="service-one__item hover-item container-fluid">
+                    <div class="row">
+                        <div class="col-lg-4 wow animated fadeInUp" data-wow-delay="0.1s" data-wow-duration="1500ms">
+                            <div class="service-one__img-box">
+                                <span class="service-one__icon icon-content-marketing" title="Performance Marketing Solutions"></span>
+                                <h3 class="service-one__title" title="Performance Marketing Solutions">Performance Marketing</h3>
+                            </div>
+                        </div>
+                        <div class="col-xl-6 col-lg-5 wow animated fadeInUp" data-wow-delay="0.3s" data-wow-duration="1500ms">
+                            <div class="service-one__text-box">
+                                <p class="service-one__text">DT7.Agency offers performance marketing and paid advertising campaigns that grab attention, optimize conversion rates, and deliver measurable ROI across Google, Meta, and ad platforms.</p>
+                            </div>
+                        </div>
+                        <div class="col-xl-2 col-lg-3 wow animated fadeInUp" data-wow-delay="0.5s" data-wow-duration="1500ms">
+                            <div class="service-one__btn-box">
+                                <a href="/paidadvertising/" class="digihub-btn digihub-btn--border-one" title="Read More About Performance Marketing Solutions">READ MORE <span></span><span></span><span></span><span></span></a>
+                            </div>
+                        </div>
+                        <div class="hover-item__box">
+                            <img loading="lazy" src="{% static 'assets/images/about/marketingvector.png' %}" alt="Performance Marketing Solutions - DT7 Agency" title="Performance Marketing Solutions - DT7 Agency" class="hover-item__box-img">
                         </div>
                     </div>
                 </div>
@@ -387,14 +459,14 @@
                                 <div class="filter-layout row">
                                     <div class="col-xl-12 col-lg-6">
                                         <div class="portfolio-one__item">
-                                            <img loading="lazy" src="{% static 'assets/images/service/gorantla-hospitals-brand-kit-design.webp' %}" alt="Gorantla Hospitals Brand Kit Design" title="Gorantla Hospitals Brand Kit" class="portfolio-one__item-img">
+                                            <img loading="lazy" src="{% static 'assets/images/service/Logo Branding.png' %}" alt="Sri Vaidhya Hospital Brand Kit Design" title="Sri Vaidhya Hospital Brand Kit" class="portfolio-one__item-img">
                                             <div class="portfolio-one__item-content">
                                                 <h3 class="portfolio-one__item-title">
-                                                    <a href="/brandidentity/" title="View Gorantla Hospitals Brand Kit Identity">Gorantla Hospitals</a>
+                                                    <a href="/brandidentity/" title="View Sri Vaidhya Hospital Brand Kit Identity">Sri Vaidhya Hospital</a>
                                                 </h3>
                                             </div>
                                             <div class="portfolio-one__item-overlay">
-                                                <a href="{% static 'assets/images/service/gorantla-hospitals-brand-kit-design.webp' %}" class="portfolio-one__item-plus img-popup" title="Gorantla Hospitals Brand Kit">
+                                                <a href="{% static 'assets/images/service/Logo Branding.png' %}" class="portfolio-one__item-plus img-popup" title="Sri Vaidhya Hospital Brand Kit">
                                                     <span class="portfolio-one__item-plus-icon icon-plus"></span>
                                                 </a>
                                             </div>
@@ -402,14 +474,14 @@
                                     </div>
                                     <div class="col-xl-12 col-lg-6">
                                         <div class="portfolio-one__item">
-                                            <img loading="lazy" src="{% static 'assets/images/service/digital-marketing-social-media-promotions.webp' %}" alt="Digital Promotions and Social Media Marketing Work" title="Digital Marketing Campaign for Social Engagement" class="portfolio-one__item-img">
+                                            <img loading="lazy" src="{% static 'assets/images/service/Social Media.png' %}" alt="Digital Promotions and Social Media Marketing Work" title="Digital Marketing Campaign for Social Engagement" class="portfolio-one__item-img">
                                             <div class="portfolio-one__item-content">
                                                 <h3 class="portfolio-one__item-title">
                                                     <a href="/digital-marketing-services-in-guntur/" title="Digital Marketing Services & Promotions">Digital Promotions</a>
                                                 </h3>
                                             </div>
                                             <div class="portfolio-one__item-overlay">
-                                                <a href="{% static 'assets/images/service/digital-marketing-social-media-promotions.webp' %}" class="portfolio-one__item-plus img-popup" title="Digital Marketing Social Media Works">
+                                                <a href="{% static 'assets/images/service/Social Media.png' %}" class="portfolio-one__item-plus img-popup" title="Digital Marketing Social Media Works">
                                                     <span class="portfolio-one__item-plus-icon icon-plus"></span>
                                                 </a>
                                             </div>
@@ -439,14 +511,14 @@
                                 </div>
                                 <div class="col-xl-12 col-lg-6">
                                     <div class="portfolio-one__item">
-                                        <img loading="lazy" src="{% static 'assets/images/service/varahi-enterprises-brand-identity-design.webp' %}" alt="Varahi Enterprises Brand Kit Design" title="Varahi Enterprises Branding Kit" class="portfolio-one__item-img">
+                                        <img loading="lazy" src="{% static 'assets/images/service/Mobile Application.png' %}" alt="Mobile Application UI/UX Design and Development" title="Mobile Application Development" class="portfolio-one__item-img">
                                         <div class="portfolio-one__item-content">
                                             <h3 class="portfolio-one__item-title">
-                                                <a href="/brandidentity/" title="View Brand Identity Work for Varahi Enterprises">Varahi Enterprises</a>
+                                                <a href="/mobile-app-development/" title="View Mobile Application Development Services">Mobile Applications</a>
                                             </h3>
                                         </div>
                                         <div class="portfolio-one__item-overlay">
-                                            <a href="{% static 'assets/images/service/varahi-enterprises-brand-identity-design.webp' %}" class="portfolio-one__item-plus img-popup" title="View Varahi Enterprises Branding Mockup">
+                                            <a href="{% static 'assets/images/service/Mobile Application.png' %}" class="portfolio-one__item-plus img-popup" title="View Mobile Application Mockup">
                                                 <span class="portfolio-one__item-plus-icon icon-plus"></span>
                                             </a>
                                         </div>
@@ -454,14 +526,14 @@
                                 </div>
                                 <div class="col-xl-12 col-lg-6">
                                     <div class="portfolio-one__item">
-                                        <img loading="lazy" src="{% static 'assets/images/service/creative-web-design-ui-ux-development.webp' %}" alt="Creative Web Design and UI/UX Development" title="Website Design and UI/UX Development Services" class="portfolio-one__item-img">
+                                        <img loading="lazy" src="{% static 'assets/images/service/WebsitE.png' %}" alt="Creative Web Design and UI/UX Development" title="Website Design and UI/UX Development Services" class="portfolio-one__item-img">
                                         <div class="portfolio-one__item-content">
                                             <h3 class="portfolio-one__item-title">
                                                 <a href="/websitedesign/" title="Explore Professional Web Design and UI/UX Services">Web Design (UI/UX)</a>
                                             </h3>
                                         </div>
                                         <div class="portfolio-one__item-overlay">
-                                            <a href="{% static 'assets/images/service/creative-web-design-ui-ux-development.webp' %}" class="portfolio-one__item-plus img-popup" title="View Creative Web Design Mockup">
+                                            <a href="{% static 'assets/images/service/WebsitE.png' %}" class="portfolio-one__item-plus img-popup" title="View Creative Web Design Mockup">
                                                 <span class="portfolio-one__item-plus-icon icon-plus"></span>
                                             </a>
                                         </div>
@@ -605,84 +677,7 @@
         </section>
         <!-- Blog One End -->
 
-        <!--Enquiry Form Popup section start -->
-        <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h4 class="modal-title fs-5 " style="text-align:center;" id="exampleModalLabel"> Enquiry Form</h4>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body ">
-                        <form action="#" id="popresetting" method="POST" class="container-fluid">
-                            {% csrf_token %}
-                            <div class="row   mb-3">
-                                <div class="col-md-6 ">
-                                    <input type="text" class="comment-form__form-input " required id="exampleInputName" name="exampleInputName" placeholder="Your Name" aria-describedby="nameHelp">
-                                </div>
-                                <div class="col-md-6">
-                                    <input type="tel" class="comment-form__form-input" required id="exampleInputPhone" name="exampleInputPhone" placeholder="Phone number">
-                                </div>
-                            </div>
-                            <div class="row mb-3">
-                                <div class="col-md-12">
-                                    <input type="email" class="comment-form__form-input" required id="exampleInputEmail" name="exampleInputEmail" placeholder="Email" aria-describedby="emailHelp">
-                                    <div id="emailHelp" class="form-text"></div>
-                                </div>
-                            </div>
-                            <div class="col-md-12 mb-3">
-                                <div class="col-md-12 mb-2 " data-wow-delay="0.1s" data-wow-duration="1500ms">
-                                    <label>Services Interested In:</label><br>
-                                    <div class="d-flex">
-                                        <div class="col-md-6" data-wow-delay="0.1s" data-wow-duration="1500ms">
-                                            <div class="form-group">
-                                                <div class="form-check form-check-inline">
-                                                    <input class="form-check-input" type="checkbox" id="digitalMarketingone" name="servicesInterestedIn" value="Digital Marketing">
-                                                    <label class="form-check-label" for="digitalMarketingone">Digital Marketing</label>
-                                                </div>
-                                                <div class="form-check form-check-inline">
-                                                    <input class="form-check-input" type="checkbox" id="whatsappMarketingone" name="servicesInterestedIn" value="whatsappMarketing">
-                                                    <label class="form-check-label" for="whatsappMarketingone">WhatsApp Marketing</label>
-                                                </div>
-                                                <div class="form-check form-check-inline">
-                                                    <input class="form-check-input" type="checkbox" id="logoBrandingone" name="servicesInterestedIn" value="logoBranding">
-                                                    <label class="form-check-label" for="logoBrandingone">Logo Branding</label>
-                                                </div>
-                                                <div class="form-check form-check-inline">
-                                                    <input class="form-check-input" type="checkbox" id="emailMarketingone" name="servicesInterestedIn" value="emailMarketing">
-                                                    <label class="form-check-label" for="emailMarketingone">Email Marketing</label>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6" data-wow-delay="0.1s" data-wow-duration="1500ms">
-                                            <div class="form-group">
-                                                <div class="form-check form-check-inline">
-                                                    <input class="form-check-input" type="checkbox" id="webDesigningone" name="servicesInterestedIn" value="webDesigning">
-                                                    <label class="form-check-label" for="webDesigningone">Web Designing (UI/UX)</label>
-                                                </div>
-                                                <div class="form-check form-check-inline">
-                                                    <input class="form-check-input" type="checkbox" id="thirdPartyListingone" name="servicesInterestedIn" value="thirdPartyListing">
-                                                    <label class="form-check-label" for="thirdPartyListingone">3rd Party Listing</label>
-                                                </div>
-                                                <div class="form-check form-check-inline">
-                                                    <input class="form-check-input" type="checkbox" id="onlinePaidMarketingone" name="servicesInterestedIn" value="onlinePaidMarketing">
-                                                    <label class="form-check-label" for="onlinePaidMarketingone">Online Paid Marketing</label>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="mb-3">
-                                <textarea class="comment-form__form-input popup-messsge" required id="exampleInputMessageinfo" name="exampleInputMessageinfo" placeholder="Enter your messege" rows="3"></textarea>
-                            </div>
-                            <button type="submit" id="popupBtn" class="comment-form__form-btn btn btn-sm digihub-btn digihub-btn--secondary">Submit</button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!--Enquiry Form Popup section end -->
+
    
         <!-- <div id="mc_embed_signup">
             <form action="https://vsbsurfaces.us21.list-manage.com/subscribe/post?u=7f1c22c90c12768cd13b815e0&amp;id=e0c90c4c5d&amp;f_id=000be9e6f0" method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" class="validate" target="_blank">

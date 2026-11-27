@@ -1,24 +1,26 @@
+{% extends 'uifiles/subase.html' %}
+{% load static %}
 
+{% block meta %}
 <title>Top Digital Marketing Services in Guntur | Grow Your Business</title>
 <meta name="description" content="Discover tailored digital marketing agency in Guntur. Work with expert agencies to boost your online presence. Contact the top companies today!">
 <meta name="keywords" content="digital marketing companies in guntur,digital marketing services in guntur,digital marketing agency in guntur​​">
 <link rel="canonical" href="https://dt7.agency/digital-marketing-services-in-guntur/" />
+{% endblock %}
 
-{% extends 'uifiles/subase.html' %}
-{% load static %}
 {% block content %}
 
         <!-- Page Header Start -->
-        <section class="page-header" aria-label="Digital Promotions Header">
+        <section class="page-header" aria-label="Digital Marketing Header">
             <div class="container">
                 <div class="page-header__content">
-                    <h2 class="page-header__title">Digital Promotions</h2>
+                    <h2 class="page-header__title">Digital Marketing</h2>
                     <ul class="digihub-breadcrumb">
                         <li><a href="/" title="Go to Home Page">Home</a></li>
                         <li aria-hidden="true">/</li>
                         <li><a href="/solutions/" title="Explore Our Solutions">Solutions</a></li>
                         <li aria-hidden="true">/</li>
-                        <li><span aria-current="page">Digital Promotions</span></li>
+                        <li><span aria-current="page">Digital Marketing</span></li>
                     </ul>
                 </div>
             </div>
@@ -33,14 +35,14 @@
                         <div class="projects-details-page__inner-container container-fluid">
                             <div class="projects-details-page__bottom-info-box">
                                 <div class="projects-details-page__bottom-info wow animated fadeInUp mb-5" data-wow-delay="0.1s" data-wow-duration="1500ms">
-                                    <h3 class="projects-details-page__bottom-info-title text-center mb-3">Digital Promotions</h3>
+                                    <h3 class="projects-details-page__bottom-info-title text-center mb-3">Digital Marketing</h3>
                                     <p class="projects-details-page__bottom-info-desc">DT7.Agency is here to boost your online presence with our simple and effective digital marketing services. Whether you need help with social media, SEO, or content creation, our friendly team is ready to support you. We take the time to understand your business and goals, creating tailored strategies that connect with your audience. Let us help you stand out in the digital world and achieve the results you’ve been dreaming of!</p>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-xl-12 wow animated fadeInUp" data-wow-delay="0.1s" data-wow-duration="1500ms">
                                     <div class="projects-details-page__img-box">
-                                        <img loading="lazy" src="{% static 'assets/images/service/dt7services/digitilam-promotions-banner.png' %}" alt="Digital Marketing Services in Guntur by DT7 Agency" title="DT7 Agency - Best Digital Marketing Services in Guntur" class="projects-details-page__img">
+                                        <img loading="lazy" src="{% static 'assets/images/service/dt7services/Digital Marketing copy 1.jpg' %}" alt="Digital Marketing Services in Guntur by DT7 Agency" title="DT7 Agency - Best Digital Marketing Services in Guntur" class="projects-details-page__img">
                                     </div>
                                 </div>
                             </div>
@@ -105,11 +107,12 @@
                 <div class="portfolio-page__carousel digihub-owl__carousel owl-theme owl-carousel" data-owl-options='{
                     "items": 3,
                     "margin": 30,
-                    "smartSpeed":1500,
-                    "loop":true,
-                    "autoplay":6000,
-                    "nav":false,
-                    "dots":true,
+                    "smartSpeed": 1000,
+                    "loop": true,
+                    "autoplay": true,
+                    "autoplayTimeout": 4000,
+                    "nav": false,
+                    "dots": true,
                     "navText": ["<span class=\"fa fa-angle-left\"></span>","<span class=\"fa fa-angle-right\"></span>"],
                     "responsive":{
                         "0":{"items": 1},
@@ -120,7 +123,7 @@
                     <div class="item">
                         <a href="https://www.instagram.com/aqamine_official/" target="_blank" class="portfolio-two__item" title="View Aquamine on Instagram" aria-label="Aquamine Project Instagram Link">
                             <div class="portfolio-two__img-box">
-                                <img loading="lazy" src="{% static 'assets/images/service/Aqamine.jpg' %}" alt="Aquamine Digital Branding and Marketing Project" title="Aquamine - Digital Branding and Marketing Services" class="portfolio-two__img">
+                                <img loading="lazy" src="{% static 'assets/images/service/Aqamine1_1- Creative.png' %}" alt="Aquamine Digital Branding and Social Media Creative" title="Aquamine - Digital Branding and Marketing Services" class="portfolio-two__img">
                                 <div class="portfolio-two__text-box">
                                     <h4 class="portfolio-two__title">Aquamine</h4>
                                     <p class="portfolio-two__category">Mineral Water | Branding & Digital Marketing</p>
@@ -132,7 +135,7 @@
                     <div class="item">
                         <a href="https://www.instagram.com/durgadairy_official/" target="_blank" class="portfolio-two__item" title="View Durga Ghee on Instagram" aria-label="Durga Ghee Project Instagram Link">
                             <div class="portfolio-two__img-box">
-                                <img loading="lazy" src="{% static 'assets/images/service/Durga ghee.jpg' %}" alt="Durga Ghee Social Media and Digital Promotion" title="Durga Ghee - Dairy Product Social Media Campaign" class="portfolio-two__img">
+                                <img loading="lazy" src="{% static 'assets/images/service/Durga ghee 1_1 -creative.png' %}" alt="Durga Ghee Social Media Promotion and Creative" title="Durga Ghee - Dairy Product Social Media Campaign" class="portfolio-two__img">
                                 <div class="portfolio-two__text-box">
                                     <h4 class="portfolio-two__title">Durga Ghee</h4>
                                     <p class="portfolio-two__category">Dairy Products | Social Media Campaigns</p>
@@ -142,24 +145,36 @@
                     </div>
 
                     <div class="item">
-                        <a href="https://www.instagram.com/coastalpebsolutions/" target="_blank" class="portfolio-two__item" title="View Coastal Pebs on Instagram" aria-label="Coastal Pebs Project Instagram Link">
+                        <a href="https://www.instagram.com/srivaidhyahospital_official/" target="_blank" class="portfolio-two__item" title="View Sri Vaidhya Hospital on Instagram" aria-label="Sri Vaidhya Hospital Project Instagram Link">
                             <div class="portfolio-two__img-box">
-                                <img loading="lazy" src="{% static 'assets/images/resources/Costal peb.jpg' %}" alt="Coastal Pebs Industrial Construction Marketing Strategy" title="Coastal Pebs - Industrial Construction Digital Strategy" class="portfolio-two__img">
+                                <img loading="lazy" src="{% static 'assets/images/service/Sri Vaidhya -01-creative.png' %}" alt="Sri Vaidhya Hospital Social Media Campaign" title="Sri Vaidhya Hospital - Healthcare Social Media Campaign" class="portfolio-two__img">
                                 <div class="portfolio-two__text-box">
-                                    <h4 class="portfolio-two__title">Coastal Pebs</h4>
-                                    <p class="portfolio-two__category">Industrial Construction | Marketing Strategy</p>
+                                    <h4 class="portfolio-two__title">Sri Vaidhya Hospital</h4>
+                                    <p class="portfolio-two__category">Healthcare | Social Media Campaigns</p>
                                 </div>
                             </div>
                         </a>
                     </div>
 
                     <div class="item">
-                        <a href="https://www.instagram.com/vsbgroupind/" target="_blank" class="portfolio-two__item" title="View VSB Surfaces on Instagram" aria-label="VSB Surfaces Project Instagram Link">
+                        <a href="https://www.instagram.com/dr.varun_gastroenterologist/" target="_blank" class="portfolio-two__item" title="View Dr. Varun Palanati on Instagram" aria-label="Dr. Varun Palanati Project Instagram Link">
                             <div class="portfolio-two__img-box">
-                                <img loading="lazy" src="{% static 'assets/images/service/VSB.jpg' %}" alt="VSB Surfaces Interior Design Branding and Digital Marketing" title="VSB Surfaces - Interior Design Digital Promotion" class="portfolio-two__img">
+                                <img loading="lazy" src="{% static 'assets/images/service/Dr.Varun-1_1-creative..png' %}" alt="Dr. Varun Palanati Surgical Gastroenterology Digital Campaign" title="Dr. Varun Palanati - Healthcare Digital Strategy" class="portfolio-two__img">
                                 <div class="portfolio-two__text-box">
-                                    <h4 class="portfolio-two__title">VSB Surfaces</h4>
-                                    <p class="portfolio-two__category">Interior Design | Digital Marketing</p>
+                                    <h4 class="portfolio-two__title">Dr. Varun Palanati</h4>
+                                    <p class="portfolio-two__category">Surgical Gastroenterology | Digital Branding</p>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="item">
+                        <a href="https://www.instagram.com/vajra_safety/" target="_blank" class="portfolio-two__item" title="View Tufftron Vajra Safety Glass on Instagram" aria-label="Tufftron Project Instagram Link">
+                            <div class="portfolio-two__img-box">
+                                <img loading="lazy" src="{% static 'assets/images/service/Tufftron 1_1 creative.png' %}" alt="Tufftron Vajra Safety Glass Social Media Campaign" title="Tufftron - Architectural Safety Glass Marketing" class="portfolio-two__img">
+                                <div class="portfolio-two__text-box">
+                                    <h4 class="portfolio-two__title">Tufftron Safety Glass</h4>
+                                    <p class="portfolio-two__category">Architectural Glass | Digital Marketing</p>
                                 </div>
                             </div>
                         </a>
@@ -169,98 +184,21 @@
         </section>
         <!-- Projects Portfolio End -->
 
-        <!--Enquiry Form Popup section start -->
-        <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h4 class="modal-title fs-5 " style="text-align:center;" id="exampleModalLabel"> Enquiry Form</h4>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body ">
-                        <form action="#" id="popresetting" method="POST" class="container-fluid">
-                            {% csrf_token %}
-                            <div class="row   mb-3">
-                                <div class="col-md-6 ">
-                                    <input type="text" class="comment-form__form-input " required id="exampleInputName" name="exampleInputName" placeholder="Your Name" aria-describedby="nameHelp">
-                                </div>
-                                <div class="col-md-6">
-                                    <input type="tel" class="comment-form__form-input" required id="exampleInputPhone" name="exampleInputPhone" placeholder="Phone number">
-                                </div>
-                            </div>
-                            <div class="row mb-3">
-                                <div class="col-md-12">
-                                    <input type="email" class="comment-form__form-input" required id="exampleInputEmail" name="exampleInputEmail" placeholder="Email" aria-describedby="emailHelp">
-                                    <div id="emailHelp" class="form-text"></div>
-                                </div>
-                            </div>
-                            <div class="col-md-12 mb-3">
-                                <div class="col-md-12 mb-2 " data-wow-delay="0.1s" data-wow-duration="1500ms">
-                                    <label>Services Interested In:</label><br>
-                                    <div class="d-flex">
-                                        <div class="col-md-6" data-wow-delay="0.1s" data-wow-duration="1500ms">
-                                            <div class="form-group">
-                                                <div class="form-check form-check-inline">
-                                                    <input class="form-check-input" type="checkbox" id="digitalMarketingone" name="servicesInterestedIn" value="Digital Marketing">
-                                                    <label class="form-check-label" for="digitalMarketingone">Digital Marketing</label>
-                                                </div>
-                                                <div class="form-check form-check-inline">
-                                                    <input class="form-check-input" type="checkbox" id="whatsappMarketingone" name="servicesInterestedIn" value="whatsappMarketing">
-                                                    <label class="form-check-label" for="whatsappMarketingone">WhatsApp Marketing</label>
-                                                </div>
-                                                <div class="form-check form-check-inline">
-                                                    <input class="form-check-input" type="checkbox" id="logoBrandingone" name="servicesInterestedIn" value="logoBranding">
-                                                    <label class="form-check-label" for="logoBrandingone">Logo Branding</label>
-                                                </div>
-                                                <div class="form-check form-check-inline">
-                                                    <input class="form-check-input" type="checkbox" id="emailMarketingone" name="servicesInterestedIn" value="emailMarketing">
-                                                    <label class="form-check-label" for="emailMarketingone">Email Marketing</label>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6" data-wow-delay="0.1s" data-wow-duration="1500ms">
-                                            <div class="form-group">
-                                                <div class="form-check form-check-inline">
-                                                    <input class="form-check-input" type="checkbox" id="webDesigningone" name="servicesInterestedIn" value="webDesigning">
-                                                    <label class="form-check-label" for="webDesigningone">Web Designing (UI/UX)</label>
-                                                </div>
-                                                <div class="form-check form-check-inline">
-                                                    <input class="form-check-input" type="checkbox" id="thirdPartyListingone" name="servicesInterestedIn" value="thirdPartyListing">
-                                                    <label class="form-check-label" for="thirdPartyListingone">3rd Party Listing</label>
-                                                </div>
-                                                <div class="form-check form-check-inline">
-                                                    <input class="form-check-input" type="checkbox" id="onlinePaidMarketingone" name="servicesInterestedIn" value="onlinePaidMarketing">
-                                                    <label class="form-check-label" for="onlinePaidMarketingone">Online Paid Marketing</label>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="mb-3">
-                                <textarea class="comment-form__form-input popup-messsge" required id="exampleInputMessageinfo" name="exampleInputMessageinfo" placeholder="Enter your messege" rows="3"></textarea>
-                            </div>
-                            <button type="submit" id="popupBtn" class="comment-form__form-btn btn btn-sm digihub-btn digihub-btn--secondary">Submit</button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!--Enquiry Form Popup section end -->
 
-        <section class="cta-two d-none" aria-label="Call to Action Section">
+
+        <section class="cta-two" aria-label="Call to Action Section">
             <div class="cta-two__shape" ></div>
             <div class="container">
                 <div class="row">
                     <div class="col-md-7">
                         <div class="sec-title text-left mb-2">
-                            <h1 class="projects-details-page__bottom-info-title bw-split-in-left text-light mb-2 mt-3" style="perspective: 400px;">Maximize Your Reach – Get Digital Promotions in Guntur & Andhra Pradesh</h1><!-- /.sec-title__title -->
+                            <h1 class="projects-details-page__bottom-info-title bw-split-in-left text-light mb-2 mt-3" style="perspective: 400px;">Maximize Your Reach – Get Digital Marketing Services with DT7 Agency</h1><!-- /.sec-title__title -->
                         </div><!-- /.sec-title -->
                     </div>
                     <div class="col-md-5">
                         <div class="cta-two__button">    
                            <div class="service-one__btn-box mt-1 mt-lg-3">
-                                <a href="tel:+91 738 249 4888" class="digihub-btn digihub-btn--border-one bg-light">Get Started <span></span><span></span><span></span><span></span></a>
+                                <a href="/contact/" class="digihub-btn digihub-btn--border-one bg-light">Get Started <span></span><span></span><span></span><span></span></a>
                             </div>
                         </div>
                     </div>

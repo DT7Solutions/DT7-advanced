@@ -1,11 +1,13 @@
+{% extends 'uifiles/subase.html' %}
+{% load static %}
 
+{% block meta %}
 <title>Best Digital Marketing Services in Guntur </title>
 <meta name="description" content="dt7.agency offers tailored digital solutions in Guntur, specializing in Digital Promotions, Website Design, Paid Advertising, WhatsApp Promotion, E-commerce Listing, and SEO Optimization to boost your business's online presence.">
 <meta name="keywords" content="Digital marketing services in guntur, best digital marketing agency in guntur, best digital marketing agency near me, Top digital marketing companies in Andra pradesh, best digital marketing agency in Andra Pradesh">
 <link rel="canonical" href="https://dt7.agency/guntur/about/" />
+{% endblock %}
 
-{% extends 'uifiles/subase.html' %}
-{% load static %}
 {% block content %}
        
         <!-- Page Header Start -->
@@ -438,7 +440,39 @@
             </div>
         </section>
         <!-- Our Achievements End -->
- 
+
+        <!-- Founder & MD Portfolio Start -->
+        <section class="portfolio-section pt-5 pb-5">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-6 col-md-12 mb-4 mb-lg-0 wow animated fadeInLeft" data-wow-delay="0.1s" data-wow-duration="1500ms">
+                        <div class="portfolio-section__content">
+                            <div class="sec-title text-left mb-3">
+                                <p class="sec-title__top">Founder & Managing Director</p>
+                                <h2 class="sec-title__heading">Dinesh Alla</h2>
+                            </div>
+                            <p class="sec-title__text text-alignment mb-4">
+                                Dinesh Alla is the Founder & Managing Director of DT7 Solutions & DT7 Agency. As a visionary tech leader, cloud architect, and growth strategist, he drives digital transformation, hyper-local marketing, and high-performance enterprise solutions for businesses worldwide. Explore his leadership journey, insights, and personal portfolio.
+                            </p>
+                            <div class="service-one__btn-box">
+                                <a href="https://alladineshreddy.com/" target="_blank" rel="noopener noreferrer" class="digihub-btn digihub-btn--border-one" title="Know More About Dinesh Alla Portfolio">
+                                    Know More <span></span><span></span><span></span><span></span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 col-md-12 wow animated fadeInRight" data-wow-delay="0.3s" data-wow-duration="1500ms">
+                        <div class="portfolio-section__img-box text-center">
+                            <div class="img-wrapper overflow-hidden shadow-lg" style="border-radius: 20px; border: 4px solid #fff; max-width: 480px; margin: 0 auto; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
+                                <img loading="lazy" src="{% static 'assets/images/about/dinesh-alla-profile.png' %}" alt="Dinesh Alla - Founder & MD of DT7 Solutions & DT7 Agency" title="Dinesh Alla - Founder & MD" class="img-fluid w-100" style="object-fit: cover; display: block;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Founder & MD Portfolio End -->
+
         <!-- Our Tech Stack Start -->
         <section class="portfolio-two pt-5">
             <div class="container">
@@ -467,83 +501,6 @@
         </section>
         <!-- Our Tech Stack End -->
 
-        <!--Enquiry Form Popup section start -->
-        <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-            <div class="modal-dialog">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <h4 class="modal-title fs-5 " style="text-align:center;" id="exampleModalLabel"> Enquiry Form</h4>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body ">
-                        <form action="#" id="popresetting" method="POST" class="container-fluid">
-                            {% csrf_token %}
-                            <div class="row   mb-3">
-                                <div class="col-md-6 ">
-                                    <input type="text" class="comment-form__form-input " required id="exampleInputName" name="exampleInputName" placeholder="Your Name" aria-describedby="nameHelp">
-                                </div>
-                                <div class="col-md-6">
-                                    <input type="tel" class="comment-form__form-input" required id="exampleInputPhone" name="exampleInputPhone" placeholder="Phone number">
-                                </div>
-                            </div>
-                            <div class="row mb-3">
-                                <div class="col-md-12">
-                                    <input type="email" class="comment-form__form-input" required id="exampleInputEmail" name="exampleInputEmail" placeholder="Email" aria-describedby="emailHelp">
-                                    <div id="emailHelp" class="form-text"></div>
-                                </div>
-                            </div>
-                            <div class="col-md-12 mb-3">
-                                <div class="col-md-12 mb-2 " data-wow-delay="0.1s" data-wow-duration="1500ms">
-                                    <label>Services Interested In:</label><br>
-                                    <div class="d-flex">
-                                        <div class="col-md-6" data-wow-delay="0.1s" data-wow-duration="1500ms">
-                                            <div class="form-group">
-                                                <div class="form-check form-check-inline">
-                                                    <input class="form-check-input" type="checkbox" id="digitalMarketingone" name="servicesInterestedIn" value="Digital Marketing">
-                                                    <label class="form-check-label" for="digitalMarketingone">Digital Marketing</label>
-                                                </div>
-                                                <div class="form-check form-check-inline">
-                                                    <input class="form-check-input" type="checkbox" id="whatsappMarketingone" name="servicesInterestedIn" value="whatsappMarketing">
-                                                    <label class="form-check-label" for="whatsappMarketingone">WhatsApp Marketing</label>
-                                                </div>
-                                                <div class="form-check form-check-inline">
-                                                    <input class="form-check-input" type="checkbox" id="logoBrandingone" name="servicesInterestedIn" value="logoBranding">
-                                                    <label class="form-check-label" for="logoBrandingone">Logo Branding</label>
-                                                </div>
-                                                <div class="form-check form-check-inline">
-                                                    <input class="form-check-input" type="checkbox" id="emailMarketingone" name="servicesInterestedIn" value="emailMarketing">
-                                                    <label class="form-check-label" for="emailMarketingone">Email Marketing</label>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-6" data-wow-delay="0.1s" data-wow-duration="1500ms">
-                                            <div class="form-group">
-                                                <div class="form-check form-check-inline">
-                                                    <input class="form-check-input" type="checkbox" id="webDesigningone" name="servicesInterestedIn" value="webDesigning">
-                                                    <label class="form-check-label" for="webDesigningone">Web Designing (UI/UX)</label>
-                                                </div>
-                                                <div class="form-check form-check-inline">
-                                                    <input class="form-check-input" type="checkbox" id="thirdPartyListingone" name="servicesInterestedIn" value="thirdPartyListing">
-                                                    <label class="form-check-label" for="thirdPartyListingone">3rd Party Listing</label>
-                                                </div>
-                                                <div class="form-check form-check-inline">
-                                                    <input class="form-check-input" type="checkbox" id="onlinePaidMarketingone" name="servicesInterestedIn" value="onlinePaidMarketing">
-                                                    <label class="form-check-label" for="onlinePaidMarketingone">Online Paid Marketing</label>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="mb-3">
-                                <textarea class="comment-form__form-input popup-messsge" required id="exampleInputMessageinfo" name="exampleInputMessageinfo" placeholder="Enter your messege" rows="3"></textarea>
-                            </div>
-                            <button type="submit" id="popupBtn" class="comment-form__form-btn btn btn-sm digihub-btn digihub-btn--secondary">Submit</button>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!--Enquiry Form Popup section end -->
+
 
 {% endblock %}  
