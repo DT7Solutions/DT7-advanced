@@ -548,7 +548,8 @@
     opacity: 1;
 }
 .mobile-footer-menu__item--center i {
-    background: linear-gradient(135deg, #ff6a3d, #ff3d6a);
+    background: linear-gradient(135deg, #ff5722 0%, #ea4723 100%);
+    color: #ffffff;
     width: 60px;
     height: 60px;
     border-radius: 50%;
@@ -556,13 +557,33 @@
     top: -100%;
     left: 50%;
     transform: translateX(-50%);
-    box-shadow: 0 15px 40px rgba(255, 80, 80, 0.4);
+    box-shadow: 0 10px 25px rgba(234, 71, 35, 0.45);
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
 }
+.mobile-footer-menu__item--center:hover .mobile-footer-menu__icon {
+    color: #ffffff;
+    transform: translateX(-50%) scale(1.06);
+}
+.mobile-nav__cta {
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+.mobile-nav__enquiry-btn {
+    width: 100%;
+    text-align: center;
+    display: inline-block;
+}
+.modal-backdrop {
+    z-index: 10040 !important;
+}
+.modal {
+    z-index: 10050 !important;
+}
 @media (max-width: 991px) {
+    .whatsapp-icon, .voice-agent-icon { display: none !important; }
     .scroll-to-top { bottom: 10% !important; right: 2.9% !important; }
     .mobile-footer-menu__text br { display: none !important;}
     .mobile-footer-menu { display: block; }

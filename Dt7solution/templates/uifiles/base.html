@@ -117,28 +117,17 @@
         - Check EmailJS dashboard if mail fails
     ========================================================== -->
     <script>
-        // Example form validation using jQuery
-        $(document).ready(function () {
-            $('#myForm').submit(function (event) {
-                var form = $(this);
-                if (form[0].checkValidity() === false) {
-                    event.preventDefault();
-                    event.stopPropagation();
-                }
-                form.addClass('was-validated');
-            });
-        });
-    </script>
-    <script>
-        // Example form validation using jQuery
-        $(document).ready(function () {
-            $('#popresetting').submit(function (event) {
-                var form = $(this);
-                if (form[0].checkValidity() === false) {
-                    event.preventDefault();
-                    event.stopPropagation();
-                }
-                form.addClass('was-validated');
+        document.addEventListener("DOMContentLoaded", function () {
+            ['#myForm', '#popresetting'].forEach(function (selector) {
+                var form = document.querySelector(selector);
+                if (!form) return;
+                form.addEventListener('submit', function (event) {
+                    if (form.checkValidity() === false) {
+                        event.preventDefault();
+                        event.stopPropagation();
+                    }
+                    form.classList.add('was-validated');
+                });
             });
         });
     </script>
@@ -468,6 +457,9 @@
                 <a href="/" title="DT7.Agency Logo" aria-label="DT7.Agency Home"><img loading="lazy" src="{% static 'assets/images/logowhite.png' %}" alt="DT7.Agency Logo" title="DT7.Agency Home"></a>
             </div>
             <div class="mobile-nav__container"></div>
+            <div class="mobile-nav__cta">
+                <a href="/contact/" type="button" class="digihub-btn digihub-btn--secondary mobile-nav__enquiry-btn" data-bs-toggle="modal" data-bs-target="#exampleModal" onclick="document.querySelector('.mobile-nav__wrapper').classList.remove('expanded'); document.body.classList.remove('locked');" title="Enquiry Now - DT7.Agency">Enquiry Now <span></span><span></span><span></span><span></span></a>
+            </div>
             <ul class="mobile-nav__contact">
                 <li>
                     <i class="fa fa-envelope" aria-hidden="true"></i><a target="_blank" href="mailto:hello@dt7.agency" title="Email DT7.Agency">hello@dt7.agency</a>
@@ -493,8 +485,8 @@
                 <i class="far fa-calendar-check mobile-footer-menu__icon"></i>
                 <span class="mobile-footer-menu__text">Book 1:1 <br> Consultation</span>
             </a>
-            <a href="tel:+917382494888" class="mobile-footer-menu__item mobile-footer-menu__item--center" aria-label="Talk to Expert">
-                <i class="fas fa-phone-alt mobile-footer-menu__icon"></i>
+            <a href="https://dt7agency.app.n8n.cloud/form/dt7-ai-voice-call-agent" target="_blank" rel="noopener noreferrer" class="mobile-footer-menu__item mobile-footer-menu__item--center" title="Talk to an Expert" aria-label="Talk to an Expert">
+                <i class="fas fa-headset mobile-footer-menu__icon" aria-hidden="true"></i>
                 <span class="mobile-footer-menu__text mt-4">Talk to an Expert</span>
             </a>
             <a href="https://api.whatsapp.com/send?phone=918885782778&text=Hi!%20I%20need%20Assistance" target="_blank" class="mobile-footer-menu__item" aria-label="Chat on WhatsApp">
