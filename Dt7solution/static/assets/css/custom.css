@@ -605,3 +605,10 @@
     color: #ffffff;
     text-decoration: none;
 }
+
+.was-validated input[type="tel"].form-control:valid,
+input[type="tel"].form-control.is-valid {
+    background-image: none !important;
+    border-color: #ced4da;
+    box-shadow: none !important;
+}

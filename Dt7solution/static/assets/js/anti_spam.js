@@ -211,22 +211,22 @@
             }
 
             // 3. Determine if 2-Step Verification UI should be active for this form
-            var isFooterForm = !!(form.closest('footer') || 
-                                  form.classList.contains('mc-form') || 
-                                  form.classList.contains('footer-one__newsletter-form-box') || 
-                                  form.classList.contains('subscribe-one__form') ||
-                                  form.id === 'mc-embedded-subscribe-form');
+            var isFooterForm = !!(form.closest('footer') ||
+                form.classList.contains('mc-form') ||
+                form.classList.contains('footer-one__newsletter-form-box') ||
+                form.classList.contains('subscribe-one__form') ||
+                form.id === 'mc-embedded-subscribe-form');
 
             // Enable 2-step verification for:
             // - Contact Us Page section (#myForm, /contact/)
             // - Get in Touch Enquiry Modal (#popresetting, .modal)
-            var isContactOrGetInTouch = (form.id === "myForm" || 
-                                         form.id === "popresetting" || 
-                                         currentPath.indexOf("/contact") !== -1 || 
-                                         form.classList.contains("form-back") || 
-                                         form.closest(".contact-page") !== null || 
-                                         form.closest(".comment-form") !== null ||
-                                         form.closest(".modal") !== null);
+            var isContactOrGetInTouch = (form.id === "myForm" ||
+                form.id === "popresetting" ||
+                currentPath.indexOf("/contact") !== -1 ||
+                form.classList.contains("form-back") ||
+                form.closest(".contact-page") !== null ||
+                form.closest(".comment-form") !== null ||
+                form.closest(".modal") !== null);
 
             var shouldAddTwoStepUI = !isFooterForm && isContactOrGetInTouch;
 
@@ -253,51 +253,51 @@
                     securityBox = document.createElement("div");
                     securityBox.className = "anti-spam-security-container p-3 border rounded bg-light mb-3";
                     securityBox.style.cssText = "background:#f8fafc; border:1px solid #cbd5e1; border-radius:8px; margin-bottom:15px; text-align:left;";
-                    securityBox.innerHTML = 
+                    securityBox.innerHTML =
                         '<div class="d-flex align-items-center justify-content-between mb-2 pb-2 border-bottom" style="border-color:#e2e8f0!important;">' +
-                            '<span class="font-weight-bold text-dark" style="font-size:13px; font-weight:700; color:#0f172a;">' +
-                                '<i class="fas fa-shield-alt text-primary me-1" style="color:#0284c7;"></i> 2-Step Security Verification' +
-                            '</span>' +
-                            '<button type="button" class="btn btn-sm btn-link text-decoration-none p-0 refresh-all-btn" title="Refresh Security Verification" style="font-size:12px; color:#64748b;">' +
-                                '<i class="fas fa-sync-alt me-1"></i> Reset' +
-                            '</button>' +
+                        '<span class="font-weight-bold text-dark" style="font-size:13px; font-weight:700; color:#0f172a;">' +
+                        '<i class="fas fa-shield-alt text-primary me-1" style="color:#0284c7;"></i> 2-Step Security Verification' +
+                        '</span>' +
+                        '<button type="button" class="btn btn-sm btn-link text-decoration-none p-0 refresh-all-btn" title="Refresh Security Verification" style="font-size:12px; color:#64748b;">' +
+                        '<i class="fas fa-sync-alt me-1"></i> Reset' +
+                        '</button>' +
                         '</div>' +
 
                         '<!-- Step 1: Security Question (Math Problem) -->' +
                         '<div class="step1-box mb-2 p-2 rounded" style="background:#ffffff; border:1px solid #e2e8f0;">' +
-                            '<div class="d-flex align-items-center mb-1">' +
-                                '<span class="step1-status-badge badge bg-primary me-2" style="background:#0284c7!important; color:#ffffff; font-size:11px; padding:4px 8px;">Step 1 of 2</span>' +
-                                '<label class="form-label mb-0 font-weight-bold" style="font-size:12px; color:#1e293b; font-weight:600;">' +
-                                    'Security Question: <span class="math-question-text text-danger font-weight-bold" style="color:#e11d48; font-weight:700;"></span>' +
-                                '</label>' +
-                            '</div>' +
-                            '<input type="number" name="math_answer" class="form-control math-answer-input mt-1" placeholder="Enter calculation answer" required autocomplete="off" style="font-size:13px; height:36px; border-radius:6px;">' +
-                            '<input type="hidden" name="math_num1" class="math-num1-input">' +
-                            '<input type="hidden" name="math_num2" class="math-num2-input">' +
+                        '<div class="d-flex align-items-center mb-1">' +
+                        '<span class="step1-status-badge badge bg-primary me-2" style="background:#0284c7!important; color:#ffffff; font-size:11px; padding:4px 8px;">Step 1 of 2</span>' +
+                        '<label class="form-label mb-0 font-weight-bold" style="font-size:12px; color:#1e293b; font-weight:600;">' +
+                        'Security Question: <span class="math-question-text text-danger font-weight-bold" style="color:#e11d48; font-weight:700;"></span>' +
+                        '</label>' +
+                        '</div>' +
+                        '<input type="number" name="math_answer" class="form-control math-answer-input mt-1" placeholder="Enter calculation answer" required autocomplete="off" style="font-size:13px; height:36px; border-radius:6px;">' +
+                        '<input type="hidden" name="math_num1" class="math-num1-input">' +
+                        '<input type="hidden" name="math_num2" class="math-num2-input">' +
                         '</div>' +
 
                         '<!-- Step 2: Visual Security Code CAPTCHA (Unlocked after Step 1) -->' +
                         '<div class="step2-box mb-2 p-2 rounded" style="display:none; background:#ffffff; border:1px solid #e2e8f0;">' +
-                            '<div class="d-flex align-items-center mb-2">' +
-                                '<span class="step2-status-badge badge bg-secondary me-2" style="font-size:11px; padding:4px 8px;">Step 2 of 2</span>' +
-                                '<label class="form-label mb-0 font-weight-bold" style="font-size:12px; color:#1e293b; font-weight:600;">' +
-                                    'Enter Security Code Below:' +
-                                '</label>' +
-                            '</div>' +
-                            '<div class="d-flex align-items-center justify-content-between mb-2 p-2 rounded" style="background:#0f172a; border:1px solid #334155;">' +
-                                '<span class="captcha-code-text" style="color:#38bdf8; font-weight:800; font-family:monospace; letter-spacing:4px; font-size:18px; user-select:none;"></span>' +
-                                '<span class="text-muted" style="font-size:11px; color:#94a3b8!important;">Case-Insensitive</span>' +
-                            '</div>' +
-                            '<input type="text" name="captcha_input" class="form-control captcha-input-field" placeholder="Type 5-character code" required autocomplete="off" style="font-size:13px; height:36px; border-radius:6px; text-transform:uppercase; letter-spacing:1px;">' +
-                            '<input type="hidden" name="captcha_expected" class="captcha-expected-input">' +
+                        '<div class="d-flex align-items-center mb-2">' +
+                        '<span class="step2-status-badge badge bg-secondary me-2" style="font-size:11px; padding:4px 8px;">Step 2 of 2</span>' +
+                        '<label class="form-label mb-0 font-weight-bold" style="font-size:12px; color:#1e293b; font-weight:600;">' +
+                        'Enter Security Code Below:' +
+                        '</label>' +
+                        '</div>' +
+                        '<div class="d-flex align-items-center justify-content-between mb-2 p-2 rounded" style="background:#0f172a; border:1px solid #334155;">' +
+                        '<span class="captcha-code-text" style="color:#38bdf8; font-weight:800; font-family:monospace; letter-spacing:4px; font-size:18px; user-select:none;"></span>' +
+                        '<span class="text-muted" style="font-size:11px; color:#94a3b8!important;">Case-Insensitive</span>' +
+                        '</div>' +
+                        '<input type="text" name="captcha_input" class="form-control captcha-input-field" placeholder="Type 5-character code" required autocomplete="off" style="font-size:13px; height:36px; border-radius:6px; text-transform:uppercase; letter-spacing:1px;">' +
+                        '<input type="hidden" name="captcha_expected" class="captcha-expected-input">' +
                         '</div>' +
 
                         '<div class="anti-spam-success-msg text-success mt-2 font-weight-bold" style="display:none; font-size:12px; color:#16a34a;">' +
-                            '<i class="fas fa-check-circle me-1"></i> Both security verifications passed! Submit button unlocked.' +
+                        '<i class="fas fa-check-circle me-1"></i> Both security verifications passed! Submit button unlocked.' +
                         '</div>' +
 
                         '<div class="anti-spam-error-msg text-danger mt-2 font-weight-bold" style="display:none; font-size:12px; color:#dc2626;">' +
-                            '<i class="fas fa-exclamation-circle me-1"></i> <span class="error-text">Verification failed.</span>' +
+                        '<i class="fas fa-exclamation-circle me-1"></i> <span class="error-text">Verification failed.</span>' +
                         '</div>';
 
                     submitBtn.parentNode.insertBefore(securityBox, submitBtn);

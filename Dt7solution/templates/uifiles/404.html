@@ -1,4 +1,3 @@
-
 {% load static %}
 
 <!DOCTYPE html>
@@ -20,7 +19,9 @@
     <!-- fonts -->
     <link rel="preconnect" href="https://fonts.gstatic.com">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz@9..40&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz@9..40&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz@9..40&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.linearicons.com/free/1.0.0/icon-font.min.css">
     <script src="https://cdn.linearicons.com/free/1.0.0/svgembedder.min.js"></script>
     <link rel="stylesheet" href="{% static 'assets/vendors/bootstrap/css/bootstrap.min.css' %}">
@@ -40,13 +41,13 @@
     <!-- template styles -->
     <link rel="stylesheet" href="{% static 'assets/css/digihub.css' %}?v=large553">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-0X90KPHTQR"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
 
-  gtag('config', 'G-0X90KPHTQR');
-</script>
+        gtag('config', 'G-0X90KPHTQR');
+    </script>
 </head>
 
 <body class="custom-cursor">
@@ -66,23 +67,25 @@
                     <div class="main-menu-one__left">
                         <div class="main-menu-one__logo">
                             <a href="/" class="main-menu-one__logo-box">
-                                <img loading="lazy" src="{% static 'assets/images/logoblack.png' %}"   alt="logo-dark">
+                                <img loading="lazy" src="{% static 'assets/images/logoblack.png' %}" alt="logo-dark">
                             </a>
                         </div><!-- /.main-menu-one__logo -->
-                       
+
                     </div><!-- /.main-menu-one__left -->
                     <ul class="main-menu__list black">
-                        <li >
+                        <li>
                             <a class="nav-btn {% if navbar == 'Home' %} active {% endif %}" href="/">Home </a>
-                           
+
                         </li>
-                        <li >
-                            <a class="nav-btn {% if navbar == 'About' %} active {% endif %}" href="{% if city.lower == 'hyderabad' %}/hyderabad/about/{% elif city.lower == 'vijayawada' %}/guntur/about/{% else %}/guntur/about/{% endif %}">About</a>
+                        <li>
+                            <a class="nav-btn {% if navbar == 'About' %} active {% endif %}"
+                                href="{% if city.lower == 'hyderabad' %}/hyderabad/about/{% elif city.lower == 'vijayawada' %}/guntur/about/{% else %}/guntur/about/{% endif %}">About</a>
                         </li>
                         <li class="dropdown">
-                            <a  class=" nav-btn {% if navbar == 'Solutions' %} active {% endif %}" href="/solutions/">Solutions </a>
+                            <a class=" nav-btn {% if navbar == 'Solutions' %} active {% endif %}"
+                                href="/solutions/">Solutions </a>
                             <ul>
-                                
+
                                 <li><a href="/digital-marketing-services-in-guntur/">Digital Promotions</a></li>
                                 <li><a href="/websitedesign/">Web Desgin</a></li>
                                 <li><a href="/brandidentity/">Brand Identity</a></li>
@@ -90,7 +93,8 @@
                                 <li><a href="/whatsAppPromotion/">WhatsApp Promotion</a></li>
                                 <li><a href="/emailMarketing/">Email Marketing</a></li>
                                 <li><a href="/ecommerceListing/">Ecommerce Listing</a></li>
-                                <li><a href="/unbeatable-local-seo-services-in-guntur-best-provider/">Seo Optimization</a></li>
+                                <li><a href="/unbeatable-local-seo-services-in-guntur-best-provider/">Seo
+                                        Optimization</a></li>
                                 <li><a href="/productshoot/">Productshoot</a></li>
                             </ul>
                         </li>
@@ -106,13 +110,14 @@
                             <a href="/projects/">Portfolio</a>
                        
                         </li> -->
-                    
-                        <li >
+
+                        <li>
                             <a class="nav-btn {% if navbar == 'Blog' %} active {% endif %}" href="/blog/">Blogs</a>
                         </li>
-                       
-                        <li >
-                            <a class="nav-btn {% if navbar == 'Contact' %} active {% endif %}" href="/contact/">Contact</a>
+
+                        <li>
+                            <a class="nav-btn {% if navbar == 'Contact' %} active {% endif %}"
+                                href="/contact/">Contact</a>
                         </li>
                     </ul>
                     <div class="main-menu-one__right black">
@@ -122,7 +127,10 @@
                             <span class="mobile-nav__toggler-bars"></span>
                         </button>
                         <!-- <a href="#" class="main-menu-one__search search-toggler"><i class="fa fa-search"></i></a> -->
-                       <a href="/contact/" type="button" class="main-menu-one__btn digihub-btn digihub-btn--secondary" data-bs-toggle="modal" data-bs-target="#exampleModal" title="Enquiry Now - DT7.Agency">Enquiry Now <span></span><span></span><span></span><span></span></a> 
+                        <a href="/contact/" type="button" class="main-menu-one__btn digihub-btn digihub-btn--secondary"
+                            data-bs-toggle="modal" data-bs-target="#exampleModal"
+                            title="Enquiry Now - DT7.Agency">Enquiry Now
+                            <span></span><span></span><span></span><span></span></a>
                     </div><!-- /.main-menu-one__right -->
                 </div><!-- /.container -->
             </nav>
@@ -131,136 +139,146 @@
         <div class="stricky-header stricky-header-four stricked-menu main-menu">
             <div class="sticky-header__content"></div><!-- /.sticky-header__content -->
         </div><!-- /.stricky-header -->
-   
+
         <section class="page-header">
 
 
-    
+
             <div class="container">
                 <div class="page-header__content">
-                   
-                  
+
+
                 </div><!-- /.page-header__content -->
             </div><!-- /.container -->
         </section><!-- /.page-header -->
-         <!-- Projects Details Page Start -->
-   <section class="projects-details-page ">
-    <div class="container">
-        <div class="row">
-            <div class="col-12 ">
-                <div class="projects-details-page__inner-container container-fluid">
-                    <div class="projects-details-page__bottom-info-box">
-                        <div class="projects-details-page__bottom-info wow animated fadeInUp mb-5" data-wow-delay="0.1s" data-wow-duration="1500ms">
-                            
-                        </div><!-- /.projects-details-page__bottom-info -->
-                       
-                        
-                    </div><!-- /.projects-details-page__bottom-info-box -->
-                  
-                </div><!-- /.container-fluid -->
-            </div>
-           
-           
-          
-           
-            <div class="col-xl-12 col-lg-12 wow animated fadeInUp pt-250 mb-5" data-wow-delay="0.5s" data-wow-duration="1500ms">
-                <div class="pt-mob">
-                
-                  
-                        <div class=" box">
-                            <div class="box__ghost">
-                              <div class="symbol"></div>
-                              <div class="symbol"></div>
-                              <div class="symbol"></div>
-                              <div class="symbol"></div>
-                              <div class="symbol"></div>
-                              <div class="symbol"></div>
-                          
-                              <div class="box__ghost-container">
-                                <div class="box__ghost-eyes">
-                                  <div class="box__eye-left"></div>
-                                  <div class="box__eye-right"></div>
+        <!-- Projects Details Page Start -->
+        <section class="projects-details-page ">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12 ">
+                        <div class="projects-details-page__inner-container container-fluid">
+                            <div class="projects-details-page__bottom-info-box">
+                                <div class="projects-details-page__bottom-info wow animated fadeInUp mb-5"
+                                    data-wow-delay="0.1s" data-wow-duration="1500ms">
+
+                                </div><!-- /.projects-details-page__bottom-info -->
+
+
+                            </div><!-- /.projects-details-page__bottom-info-box -->
+
+                        </div><!-- /.container-fluid -->
+                    </div>
+
+
+
+
+                    <div class="col-xl-12 col-lg-12 wow animated fadeInUp pt-250 mb-5" data-wow-delay="0.5s"
+                        data-wow-duration="1500ms">
+                        <div class="pt-mob">
+
+
+                            <div class=" box">
+                                <div class="box__ghost">
+                                    <div class="symbol"></div>
+                                    <div class="symbol"></div>
+                                    <div class="symbol"></div>
+                                    <div class="symbol"></div>
+                                    <div class="symbol"></div>
+                                    <div class="symbol"></div>
+
+                                    <div class="box__ghost-container">
+                                        <div class="box__ghost-eyes">
+                                            <div class="box__eye-left"></div>
+                                            <div class="box__eye-right"></div>
+                                        </div>
+                                        <div class="box__ghost-bottom">
+                                            <div></div>
+                                            <div></div>
+                                            <div></div>
+                                            <div></div>
+                                            <div></div>
+                                        </div>
+                                    </div>
+                                    <div class="box__ghost-shadow"></div>
                                 </div>
-                                <div class="box__ghost-bottom">
-                                  <div></div>
-                                  <div></div>
-                                  <div></div>
-                                  <div></div>
-                                  <div></div>
+
+                                <div class="box__description">
+                                    <div class="box__description-container">
+                                        <div class="box__description-title">Whoops!</div>
+                                        <div class="box__description-text">It seems like we couldn't find the page you
+                                            were looking for</div>
+                                    </div>
+
+                                    <a href="/" class="box__button">Go back</a>
+
                                 </div>
-                              </div>
-                              <div class="box__ghost-shadow"></div>
+
                             </div>
-                          
-                            <div class="box__description">
-                              <div class="box__description-container">
-                                <div class="box__description-title">Whoops!</div>
-                                <div class="box__description-text">It seems like we couldn't find the page you were looking for</div>
-                              </div>
-                          
-                              <a href="/"  class="box__button">Go back</a>
-                          
-                            </div>
-                          
-                          </div>
-                    
-                </div><!-- /.service-two__single -->
-            </div>
-           
-        
-           
-        </div><!-- /.row -->
-    </div><!-- /.container -->
-</section><!-- /.projects-details-page -->
-<!-- Projects Details Page End -->
-   <section class="projects-details-page">
-    <div class="container">
-        <div class="row">
-            <div class="projects-details-page__inner-container container-fluid projects-details-page__bottom-info-box col-12">
-                
-            </div>
-           
-           
-           
-           
-        
-           
-        </div><!-- /.row -->
-    </div><!-- /.container -->
-</section><!-- /.projects-details-page -->
-<!-- Projects Details Page End -->
+
+                        </div><!-- /.service-two__single -->
+                    </div>
+
+
+
+                </div><!-- /.row -->
+            </div><!-- /.container -->
+        </section><!-- /.projects-details-page -->
+        <!-- Projects Details Page End -->
+        <section class="projects-details-page">
+            <div class="container">
+                <div class="row">
+                    <div
+                        class="projects-details-page__inner-container container-fluid projects-details-page__bottom-info-box col-12">
+
+                    </div>
+
+
+
+
+
+
+                </div><!-- /.row -->
+            </div><!-- /.container -->
+        </section><!-- /.projects-details-page -->
+        <!-- Projects Details Page End -->
 
         <footer class="footer-one">
             <div class="container">
                 <div class="row">
-                    <div class="col-xl-3 col-md-5 wow animated fadeInUp" data-wow-delay="0.1s" data-wow-duration="1500ms">
+                    <div class="col-xl-3 col-md-5 wow animated fadeInUp" data-wow-delay="0.1s"
+                        data-wow-duration="1500ms">
                         <div class="footer-one__about-box">
                             <div class="footer-one__logo-box">
                                 <a href="/">
-                                    <img loading="lazy" src="{% static 'assets/images/logowhite.png' %}" alt="logo-dark" class="footer-one__logo">
+                                    <img loading="lazy" src="{% static 'assets/images/logowhite.png' %}" alt="logo-dark"
+                                        class="footer-one__logo">
                                 </a>
                             </div><!-- /.footer-one__logo-box -->
-                            <p class="footer-one__about-text">Are you looking to take your online presence to the next level? Look no further than Dt7.Agency.</p>
+                            <p class="footer-one__about-text">Are you looking to take your online presence to the next
+                                level? Look no further than Dt7.Agency.</p>
                             <ul class="footer-one__social">
                                 <li class="footer-one__social-item">
-                                    <a href="https://www.facebook.com/dt7agency/" target="_blank" class="footer-one__social-link">
+                                    <a href="https://www.facebook.com/dt7agency/" target="_blank"
+                                        class="footer-one__social-link">
                                         <i class="fab fa-facebook-f"></i>
                                     </a>
                                 </li>
                                 <li class="footer-one__social-item">
-                                    <a href="https://www.instagram.com/dt7.agency/"  target="_blank" class="footer-one__social-link">
+                                    <a href="https://www.instagram.com/dt7.agency/" target="_blank"
+                                        class="footer-one__social-link">
                                         <i class="fab fa-instagram"></i>
                                     </a>
                                 </li>
                                 <li class="footer-one__social-item">
-                                    <a href="https://x.com/Dt7agency"  target="_blank" class="footer-one__social-link">
+                                    <a href="https://x.com/Dt7agency" target="_blank" class="footer-one__social-link">
                                         <i class="fab fa-twitter"></i>
                                     </a>
                                 </li>
                             </ul><!-- /.footer-one__socila -->
                         </div><!-- /.footer-one__about -->
                     </div>
-                    <div class="col-xl-2 col-md-3 col-sm-6 wow animated fadeInUp" data-wow-delay="0.3s" data-wow-duration="1500ms">
+                    <div class="col-xl-2 col-md-3 col-sm-6 wow animated fadeInUp" data-wow-delay="0.3s"
+                        data-wow-duration="1500ms">
                         <div class="footer-one__link-box footer-one__link-box-one">
                             <h3 class="footer-one__title">Solutions</h3>
                             <ul class="footer-one__link-list">
@@ -268,7 +286,8 @@
                                     <a href="/brandidentity/" class="footer-one__link">Branding</a>
                                 </li>
                                 <li class="footer-one__link-item">
-                                    <a href="/digital-marketing-services-in-guntur/" class="footer-one__link">Digital Marketing</a>
+                                    <a href="/digital-marketing-services-in-guntur/" class="footer-one__link">Digital
+                                        Marketing</a>
                                 </li>
                                 <li class="footer-one__link-item">
                                     <a href="/whatsAppPromotion/" class="footer-one__link">WhatsApp Marketing</a>
@@ -277,10 +296,12 @@
                                     <a href="/websitedesign/" class="footer-one__link">Design & Development</a>
                                 </li>
                                 <li class="footer-one__link-item">
-                                    <a href="/mobile-app-development/" class="footer-one__link">Mobile Application Development</a>
+                                    <a href="/mobile-app-development/" class="footer-one__link">Mobile Application
+                                        Development</a>
                                 </li>
                                 <li class="footer-one__link-item">
-                                    <a href="/unbeatable-local-seo-services-in-guntur-best-provider/" class="footer-one__link">SEO Optimization</a>
+                                    <a href="/unbeatable-local-seo-services-in-guntur-best-provider/"
+                                        class="footer-one__link">SEO Optimization</a>
                                 </li>
                                 <li class="footer-one__link-item">
                                     <a href="/productshoot/" class="footer-one__link">Product & Video Shoot</a>
@@ -297,7 +318,8 @@
                             </ul><!-- /.footer-one__link-list -->
                         </div><!-- /.footer-one__link-box -->
                     </div>
-                    <div class="col-xl-3 col-md-4 col-sm-6 wow animated fadeInUp" data-wow-delay="0.5s" data-wow-duration="1500ms">
+                    <div class="col-xl-3 col-md-4 col-sm-6 wow animated fadeInUp" data-wow-delay="0.5s"
+                        data-wow-duration="1500ms">
                         <div class="footer-one__link-box footer-one__link-box-two">
                             <h3 class="footer-one__title">Quick Links</h3>
                             <ul class="footer-one__link-list">
@@ -305,7 +327,8 @@
                                     <a href="/" class="footer-one__link">Home</a>
                                 </li>
                                 <li class="footer-one__link-item">
-                                    <a href="{% if city.lower == 'hyderabad' %}/hyderabad/about/{% elif city.lower == 'vijayawada' %}/guntur/about/{% else %}/guntur/about/{% endif %}" class="footer-one__link">About</a>
+                                    <a href="{% if city.lower == 'hyderabad' %}/hyderabad/about/{% elif city.lower == 'vijayawada' %}/guntur/about/{% else %}/guntur/about/{% endif %}"
+                                        class="footer-one__link">About</a>
                                 </li>
                                 <li class="footer-one__link-item">
                                     <a href="/" class="footer-one__link">Blogs</a>
@@ -316,42 +339,56 @@
                             </ul><!-- /.footer-one__link-list -->
                         </div><!-- /.footer-one__link-box -->
                     </div>
-                    <div class="col-xl-4 col-lg-7 wow animated fadeInUp" data-wow-delay="0.7s" data-wow-duration="1500ms">
+                    <div class="col-xl-4 col-lg-7 wow animated fadeInUp" data-wow-delay="0.7s"
+                        data-wow-duration="1500ms">
                         <div class="footer-one__newsletter-box">
                             <h3 class="footer-one__title">Newsletter</h3>
-                            <form action="#" data-url="https://vsbsurfaces.us21.list-manage.com/subscribe/post?u=7f1c22c90c12768cd13b815e0&amp;id=e0c90c4c5d&amp;f_id=000be9e6f0" class="footer-one__newsletter-form-box mc-form">
+                            <form action="#"
+                                data-url="https://vsbsurfaces.us21.list-manage.com/subscribe/post?u=7f1c22c90c12768cd13b815e0&amp;id=e0c90c4c5d&amp;f_id=000be9e6f0"
+                                class="footer-one__newsletter-form-box mc-form">
                                 <div class="footer-one__newsletter-form">
-                                    <input type="email" name="EMAIL" id="footer-one-newsletter" placeholder="Your Email" class="footer-one__newsletter-input">
-                                    <button type="submit" class="footer-one__newsletter-btn digihub-btn">Subscribe <span></span><span></span><span></span><span></span></button>
+                                    <input type="email" name="EMAIL" id="footer-one-newsletter" placeholder="Your Email"
+                                        class="footer-one__newsletter-input">
+                                    <button type="submit" class="footer-one__newsletter-btn digihub-btn">Subscribe
+                                        <span></span><span></span><span></span><span></span></button>
                                 </div>
                                 <div class="footer-one__checkbox">
-                                    <input type="checkbox" id="footer-one-newsletter-check" class="footer-one__checkbox-input">
-                                    <label for="footer-one-newsletter-check" class="footer-one__checkbox-text">I agree to my email being stored</label>
+                                    <input type="checkbox" id="footer-one-newsletter-check"
+                                        class="footer-one__checkbox-input">
+                                    <label for="footer-one-newsletter-check" class="footer-one__checkbox-text">I agree
+                                        to my email being stored</label>
                                 </div>
                             </form><!-- /.footer-one__newsletter-form -->
                             <div class="mc-form__response"></div><!-- /.mc-form__response -->
                         </div><!-- /.footer-one__newsletter -->
                         <div class="service-details-page__download-box">
-                           
-                            <a href="../../static/assets/pdf/dt7portfolio.pdf" class="service-details-page__download wow animated fadeInRight animated " data-wow-delay="0.2s" data-wow-duration="1500ms" style="visibility: visible; animation-duration: 1500ms; animation-delay: 0.2s; animation-name: fadeInRight;">
+
+                            <a href="../../static/assets/pdf/dt7portfolio.pdf"
+                                class="service-details-page__download wow animated fadeInRight animated "
+                                data-wow-delay="0.2s" data-wow-duration="1500ms"
+                                style="visibility: visible; animation-duration: 1500ms; animation-delay: 0.2s; animation-name: fadeInRight;">
                                 <span class="service-details-page__download-title">Download Our Portfolio</span>
                                 <span class="service-details-page__download-pdf icon-pdf"></span>
                             </a>
                         </div>
                     </div>
                 </div><!-- /.row -->
-                <div class="footer-one__bottom container-fluid @@extraClassName">
+                <div class="footer-one__bottom container-fluid">
                     <div class="row">
                         <div class="footer-one__bottom-col-one col-lg-5">
                             <div class="footer-one__copyright">
-                                <p class="footer-one__copyright-text">&copy; Copyrights  <script>document.write(new Date().getFullYear());</script> |  Designed by <a href="https://dt7.agency" target="_blank" ><b>Dt7.Agency</b></a></p>
+                                <p class="footer-one__copyright-text">&copy; Copyrights
+                                    <script>document.write(new Date().getFullYear());</script> | Designed by <a
+                                        href="https://dt7.agency" target="_blank"><b>Dt7.Agency</b></a>
+                                </p>
                             </div><!-- /.footer__copyright -->
                         </div>
                         <div class="footer-one__bottom-col-two col-lg-7">
                             <div class="footer-one__bottom-link-box">
                                 <a href="/termsandconditions/" class="footer-one__bottom-link">Terms & Conditions</a>
                                 <a href="/" class="footer-one__bottom-link">Privacy Policy</a>
-                                <a href="/mobileprivacypolicy/" class="footer-one__bottom-link">Mobile Privacy Policy</a>
+                                <a href="/mobileprivacypolicy/" class="footer-one__bottom-link">Mobile Privacy
+                                    Policy</a>
                             </div><!-- /.footer__bottom-link-box -->
                         </div>
                     </div><!-- /.row -->
@@ -367,7 +404,8 @@
             <span class="mobile-nav__close mobile-nav__toggler"><i class="fa fa-times"></i></span>
 
             <div class="logo-box">
-                <a href="index.html" aria-label="logo image"><img loading="lazy" src="{% static 'assets/images/DT7-logo-light.png' %}"  alt="digihub"></a>
+                <a href="index.html" aria-label="logo image"><img loading="lazy"
+                        src="{% static 'assets/images/DT7-logo-light.png' %}" alt="digihub"></a>
             </div>
             <!-- /.logo-box -->
             <div class="mobile-nav__container"></div>
@@ -380,7 +418,7 @@
                 </li>
                 <li>
                     <i class="fa fa-phone"></i>
-                    <a href="tel: +91 738 249 4888"> +91 738 249 4888</a>
+                    <a href="tel: +91 83282 10141"> +91 83282 10141</a>
                 </li>
             </ul><!-- /.mobile-nav__contact -->
             <ul class="mobile-nav__social">
@@ -388,10 +426,15 @@
                     <a href="https://www.facebook.com/dt7agency/" target="_blank"><i class="fab fa-facebook-f"></i></a>
                 </li>
                 <li>
-                    <a href="https://x.com/Dt7agency" target="_blank"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" style="width: 20px; height: 20px; " ><path fill="#ffffff" d="M453.2 112L523.8 112L369.6 288.2L551 528L409 528L297.7 382.6L170.5 528L99.8 528L264.7 339.5L90.8 112L236.4 112L336.9 244.9L453.2 112zM428.4 485.8L467.5 485.8L215.1 152L173.1 152L428.4 485.8z"/></svg></a>
+                    <a href="https://x.com/Dt7agency" target="_blank"><svg xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 640 640" style="width: 20px; height: 20px; ">
+                            <path fill="#ffffff"
+                                d="M453.2 112L523.8 112L369.6 288.2L551 528L409 528L297.7 382.6L170.5 528L99.8 528L264.7 339.5L90.8 112L236.4 112L336.9 244.9L453.2 112zM428.4 485.8L467.5 485.8L215.1 152L173.1 152L428.4 485.8z" />
+                        </svg></a>
                 </li>
                 <li>
-                    <a href="https://www.linkedin.com/company/dt7-solutions/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://www.linkedin.com/company/dt7-solutions/" target="_blank"><i
+                            class="fab fa-linkedin-in"></i></a>
                 </li>
                 <li>
                     <a href="https://www.instagram.com/dt7.agency/" target="_blank"><i class="fab fa-instagram"></i></a>
@@ -444,6 +487,7 @@
     <!-- template js -->
     <script src="{% static 'assets/js/digihub.js' %}?v=3s"></script>
     <script src="{% static 'assets/js/Contact.js' %}"></script>
+    <script src="{% static 'assets/js/form_validation.js' %}"></script>
     <script>
         // Check if the URL contains a success message parameter
         const urlParams = new URLSearchParams(window.location.search);
@@ -455,31 +499,31 @@
     <script>
         // Example form validation using jQuery
         $(document).ready(function () {
-          $('#myForm').submit(function (event) {
-            var form = $(this);
-            if (form[0].checkValidity() === false) {
-              event.preventDefault();
-              event.stopPropagation();
-            }
-            form.addClass('was-validated');
-          });
+            $('#myForm').submit(function (event) {
+                var form = $(this);
+                if (form[0].checkValidity() === false) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+                form.addClass('was-validated');
+            });
         });
-      </script>
-      <script>
+    </script>
+    <script>
         // Example form validation using jQuery
         $(document).ready(function () {
-          $('#popresetting').submit(function (event) {
-            var form = $(this);
-            if (form[0].checkValidity() === false) {
-              event.preventDefault();
-              event.stopPropagation();
-            }
-            form.addClass('was-validated');
-          });
+            $('#popresetting').submit(function (event) {
+                var form = $(this);
+                if (form[0].checkValidity() === false) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+                form.addClass('was-validated');
+            });
         });
-      </script>
-       <script>
-        document.getElementById('share-page').addEventListener('click', function() {
+    </script>
+    <script>
+        document.getElementById('share-page').addEventListener('click', function () {
             if (navigator.share) {
                 navigator.share({
                     title: document.title,
@@ -493,56 +537,32 @@
                 console.error('Web Share API not supported.');
             }
         });
-        </script>
-        
-            <script>
-                //based on https://dribbble.com/shots/3913847-404-page
+    </script>
 
-var pageX = $(document).width();
-var pageY = $(document).height();
-var mouseY = 0;
-var mouseX = 0;
+    <script>
+        //based on https://dribbble.com/shots/3913847-404-page
 
-$(document).mousemove(function (event) {
-  //verticalAxis
-  mouseY = event.pageY;
-  yAxis = ((pageY / 2 - mouseY) / pageY) * 300;
-  //horizontalAxis
-  mouseX = event.pageX / -pageX;
-  xAxis = -mouseX * 100 - 100;
+        var pageX = $(document).width();
+        var pageY = $(document).height();
+        var mouseY = 0;
+        var mouseX = 0;
 
-  $(".box__ghost-eyes").css({
-    transform: "translate(" + xAxis + "%,-" + yAxis + "%)"
-  });
+        $(document).mousemove(function (event) {
+            //verticalAxis
+            mouseY = event.pageY;
+            yAxis = ((pageY / 2 - mouseY) / pageY) * 300;
+            //horizontalAxis
+            mouseX = event.pageX / -pageX;
+            xAxis = -mouseX * 100 - 100;
 
-  //console.log('X: ' + xAxis);
-});
+            $(".box__ghost-eyes").css({
+                transform: "translate(" + xAxis + "%,-" + yAxis + "%)"
+            });
 
-            </script>
+            //console.log('X: ' + xAxis);
+        });
+
+    </script>
 </body>
 
 </html>
-
-   
-
-      
-
-   
-      
-       
-
-
-    
-
-
-  
-        
-      
-       
-      
-
-
-
- 
- 
-    

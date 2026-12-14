@@ -4,7 +4,7 @@ from django.utils.html import format_html
 # Register your models here.
 
 class AdminHappyContact(admin.ModelAdmin):
-    list_display=('Name','email','services_interested','message')
+    list_display=('Name','email','phone','services_interested','message')
 admin.site.register(FormsData,AdminHappyContact)
 
 class BlogFAQInline(admin.TabularInline):  # or admin.StackedInline for bigger form
@@ -40,6 +40,7 @@ class AdminHappyJobapplication(admin.ModelAdmin):
         'job_title',
         'full_name',
         'email',
+        'phone',
         'message',
         'resume_link',  
         'created_at'
@@ -107,4 +108,4 @@ class SpamSubmissionLogAdmin(admin.ModelAdmin):
 
 admin.site.register(SpamSubmissionLog, SpamSubmissionLogAdmin)
 
-
+

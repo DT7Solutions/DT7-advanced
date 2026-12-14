@@ -4,11 +4,11 @@
 {% block title %}{{ job_item.MetaTitle }}{% endblock %}
 
 {% block meta_description %}
-<meta name="description" content= {{ job_item.MetaDescription }}>
+<meta name="description" content={{ job_item.MetaDescription }}>
 {% endblock %}
 
 {% block meta_tags %}
-<meta name="keywords" content= {{ job_item.MetaKeywords }}>
+<meta name="keywords" content={{ job_item.MetaKeywords }}>
 {% endblock %}
 
 {% block canonical_url %}
@@ -43,7 +43,7 @@
 <section class="blog-details-page">
     <div class="container">
         <div class="blog-details-page__row row">
-        
+
             <div class="col-xl-8 col-lg-10">
                 <div class="blog-details-page__content">
                     <div class="blog-details-page__post wow animated fadeInUp animated" data-wow-delay="0.1s"
@@ -62,80 +62,97 @@
                                 </div>
                                 <div class="career-detail-item">
                                     <i class="fas fa-solid fa-laptop-code"></i>
-                                    <span class="salary-amount">{{ job_item.Department }} | {{ job_item.JobType }}</span>
+                                    <span class="salary-amount">{{ job_item.Department }} | {{ job_item.JobType
+                                        }}</span>
                                 </div>
                                 <div class="career-detail-item career-salary">
                                     <i class="fas fa-rupee-sign"></i>
                                     <span class="salary-amount">{{ job_item.Salary }}</span>
                                 </div>
                             </div>
-                            <p class="blog-details-page__post-desc" style="text-align: justify !important;">  {{ job_item.Body|safe }}</p>
+                            <p class="blog-details-page__post-desc" style="text-align: justify !important;">{{
+                                job_item.Body|safe }}</p>
                             <div class="apply-btn">
-                                <a href="#" class="blog-page__blog-btn digihub-btn digihub-btn--secondary" data-bs-toggle="modal"
-                                            data-bs-target="#applyJobModal" data-jobtitle="{{ jobitem.Title }}" data-jobslug="{{ jobitem.Sluglink }}">
-                                            Apply Now <span></span><span></span><span></span><span></span>
-                                        </a>
+                                <a href="#" class="blog-page__blog-btn digihub-btn digihub-btn--secondary"
+                                    data-bs-toggle="modal" data-bs-target="#applyJobModal"
+                                    data-jobtitle="{{ job_item.Title }}">
+                                    Apply Now <span></span><span></span><span></span><span></span>
+                                </a>
                             </div>
                         </div>
                     </div>
-                
+
                 </div>
             </div>
-         
+
         </div>
     </div>
 </section>
 
-    <!-- apply job popup model  -->
-    <div class="modal fade" id="applyJobModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
+<!-- apply job popup model  -->
+<div class="modal fade" id="applyJobModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
 
-                <div class="modal-header">
-                    <h4 class="modal-title" id="applyJobModalTitle1">Apply for {{ job_item.Title }}</h4>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-
-                <div class="modal-body">
-                    <form id="applyForm" method="POST" enctype="multipart/form-data">
-                        {% csrf_token %}
-
-                        <!-- Hidden values to send -->
-                        <input type="hidden" id="jobTitleField" name="job_title">
-
-                        <div class="mb-3">
-                            <label>Your Name</label>
-                            <input type="text" class="job-form__form-input form-control" required name="full_name" id="full_name"
-                                placeholder="Your Name">
-                        </div>
-
-                        <div class="mb-3">
-                            <label>Email Address</label>
-                            <input type="email" class="job-form__form-input form-control" required name="email" id="email"
-                                placeholder="Email Address">
-                        </div>
-
-                        <div class="mb-3">
-                            <label>Message</label>
-                            <textarea name="message" required class="job-form__form-input form-control" rows="4" id="message"
-                                placeholder="Message sent to the employer"></textarea>
-                        </div>
-
-                        <div class="mb-3">
-                            <label>Upload Resume</label>
-                            <input type="file" required name="resume" class="form-control" id="resume_file" >
-                        </div>
-
-                        <button type="button" class="btn btn-sm digihub-btn digihub-btn--secondary" onclick="jobapplication('{{ job_item.Title }}')">
-                            Submit Your Application <span></span><span></span><span></span><span></span>
-                        </button>
-                    </form>
-                </div>
-
+            <div class="modal-header">
+                <h4 class="modal-title" id="applyJobModalTitle">Apply for {{ job_item.Title }}</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
+
+            <div class="modal-body">
+                <form id="applyForm" method="POST" enctype="multipart/form-data" class="needs-validation" novalidate>
+                    {% csrf_token %}
+
+                    <!-- Hidden values to send -->
+                    <input type="hidden" id="jobTitleField" name="job_title" value="{{ job_item.Title }}">
+
+                    <div class="mb-3">
+                        <label>Your Name <span class="text-danger">*</span></label>
+                        <input type="text" class="job-form__form-input form-control" required name="full_name"
+                            id="full_name" placeholder="Your Name">
+                        <div class="invalid-feedback" style="font-size: 12px;">Please enter your name.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Email Address <span class="text-danger">*</span></label>
+                        <input type="email" class="job-form__form-input form-control" required name="email" id="email"
+                            placeholder="Email">
+                        <div class="invalid-feedback" style="font-size: 12px;">Please enter a valid email address (e.g.,
+                            name@example.com).</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Phone Number <span class="text-danger">*</span></label>
+                        <input type="tel" class="job-form__form-input form-control" required name="phone" id="phone"
+                            inputmode="numeric" maxlength="10" pattern="^[0-9]{10}$" placeholder="Phone number"
+                            title="Enter 10-digit phone number">
+                        <div class="invalid-feedback" style="font-size: 12px;">Please enter a valid 10-digit mobile number.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Message <span class="text-danger">*</span></label>
+                        <textarea name="message" required class="job-form__form-input form-control" rows="4"
+                            id="message" placeholder="Message sent to the employer"></textarea>
+                        <div class="invalid-feedback" style="font-size: 12px;">Please enter a message.</div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>Upload Resume <span class="text-danger">*</span></label>
+                        <input type="file" required name="resume" class="form-control" id="resume_file">
+                        <div class="invalid-feedback" style="font-size: 12px;">Please upload your resume.</div>
+                    </div>
+
+                    <button type="button" class="btn btn-sm digihub-btn digihub-btn--secondary"
+                        onclick="jobapplication('{{ job_item.Title }}')">
+                        Submit Your Application <span></span><span></span><span></span><span></span>
+                    </button>
+                </form>
+            </div>
+
         </div>
     </div>
-    <!-- end apply jon poup model -->
+</div>
+<!-- end apply jon poup model -->
 
 <!-- job Details Page Start -->
 

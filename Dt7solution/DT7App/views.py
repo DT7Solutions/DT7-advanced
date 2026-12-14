@@ -1,6 +1,6 @@
 import json
 import requests
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
 from django.http import JsonResponse,HttpResponse
 from .models import *
 from django.views.decorators.http import require_POST
@@ -61,7 +61,7 @@ def Blog(request):
 
 def Blogdetails(request,slug):
     blog_list = BlogPost.objects.filter().order_by('-Id')[:3]
-    selectpost = BlogPost.objects.get(Sluglink=slug)
+    selectpost = get_object_or_404(BlogPost, Sluglink=slug)
     totalcategories = Category.objects.all()
     all_posts = BlogPost.objects.order_by('Id')
     faqs = selectpost.faqs.all()  # Get related FAQs
@@ -171,10 +171,10 @@ def Carrers(request):
     posts = paginator.get_page(page)
     if DEBUG:
         host_url = "http://127.0.0.1:8000"
-        print("DEBUG is False: Using local host URL")
+        print("DEBUG is True: Using local host URL")
     else:
         host_url = "https://dt7.agency"
-        print("DEBUG is True: Using production host URL")
+        print("DEBUG is False: Using production host URL")
 
     return render(request, 'uifiles/carrers.html',{'jobs':posts,'posts':posts,'page':page,'navbar':'Carrers','host_url': host_url})
 
@@ -195,15 +195,28 @@ def Carrerdetails(request,id):
     return render(request, "uifiles/carrer-details.html", context)
 
 from .anti_spam import is_spam_submission
+from .validators import validate_email_address, validate_indian_mobile
 
 @csrf_exempt
 def apply_job_ajax(request):
     if request.method == "POST":
         full_name = request.POST.get("full_name", "").strip()
-        email = request.POST.get("email", "").strip()
+        raw_email = request.POST.get("email", "")
+        raw_phone = request.POST.get("phone", "")
         message = request.POST.get("message", "").strip()
         job_title = request.POST.get("job_title", "").strip()
         resume = request.FILES.get("resume")
+
+        if not full_name:
+            return JsonResponse({"status": "error", "message": "Please enter your name."}, status=400)
+
+        email_valid, email, email_error = validate_email_address(raw_email)
+        if not email_valid:
+            return JsonResponse({"status": "error", "message": email_error}, status=400)
+
+        phone_valid, phone, phone_error = validate_indian_mobile(raw_phone)
+        if not phone_valid:
+            return JsonResponse({"status": "error", "message": phone_error}, status=400)
 
         # Anti-spam protection check
         is_spam, reason = is_spam_submission(request, form_name="Job Application", name=full_name, email=email, message=message)
@@ -217,6 +230,7 @@ def apply_job_ajax(request):
         JobApplication.objects.create(
             full_name=full_name,
             email=email,
+            phone=phone,
             message=message,
             job_title=job_title,
             resume=resume
@@ -238,21 +252,41 @@ def Contact(request):
     if request.method == "POST":
         # -------- Detect which form --------
         purpose = ""
-        if request.POST.get("FirstName"):
+        if "FirstName" in request.POST:
             form_type = "CONTACT_FORM"
             first_name = request.POST.get("FirstName", "").strip()
             last_name = request.POST.get("LastName", "").strip()
-            email = request.POST.get("Email", "").strip()
+            raw_email = request.POST.get("Email", "")
+            raw_phone = request.POST.get("Phone", "")
             message = request.POST.get("Message", "").strip()
+            purpose = request.POST.get("purposeOfEnquiry", "").strip()
             services = request.POST.getlist("ServicesInterestedIncontact")
         else:
             form_type = "ENQUIRY_FORM"
             first_name = request.POST.get("exampleInputName", "").strip()
             last_name = ""   # enquiry form has no last name
-            email = request.POST.get("exampleInputEmail", "").strip()
+            raw_email = request.POST.get("exampleInputEmail", "")
+            raw_phone = request.POST.get("exampleInputPhone", "")
             message = request.POST.get("exampleInputMessageinfo", "").strip()
             purpose = request.POST.get("purposeOfEnquiry", "").strip()
             services = request.POST.getlist("servicesInterestedIn")
+
+        # -------- Mandatory field & format validation --------
+        errors = {}
+        if not first_name:
+            errors["name"] = "Please enter your first name." if form_type == "CONTACT_FORM" else "Please enter your name."
+
+        phone_valid, phone, phone_error = validate_indian_mobile(raw_phone)
+        if not phone_valid:
+            errors["phone"] = phone_error
+
+        email_valid, email, email_error = validate_email_address(raw_email)
+        if not email_valid:
+            errors["email"] = email_error
+
+        if errors:
+            first_error = next(iter(errors.values()))
+            return JsonResponse({"status": "error", "message": first_error, "errors": errors}, status=400)
 
         # -------- Anti-spam protection check --------
         full_name = f"{first_name} {last_name}".strip()
@@ -271,6 +305,7 @@ def Contact(request):
         FormsData.objects.create(
             Name=full_name,
             email=email,
+            phone=phone,
             services_interested=services_value,
             message=message,
             terms_and_conditions=""
@@ -454,4 +489,4 @@ def track_visitor_api(request):
         return response
 
     return JsonResponse({"status": "error", "message": "Invalid request method"}, status=400)
-
+

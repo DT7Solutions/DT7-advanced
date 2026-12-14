@@ -48,7 +48,7 @@
                   <h3 class="service-two__title">Guntur</h3>
                   <p class="service-two__desc mb-2">
                     <i class="fas fa-phone-alt" aria-hidden="true"></i>
-                    <a class="call-ph" href="tel:+917382494888" title="Call Guntur Office">+91 738 249 4888</a>
+                    <a class="call-ph" href="tel:+918328210141" title="Call Guntur Office">+91 83282 10141</a>
                   </p>
                   <p class="service-two__desc mb-2">
                     <i class="far fa-envelope" aria-hidden="true"></i>
@@ -71,153 +71,379 @@
       <!-- Contact Form -->
       <div class="col-lg-6">
         <div class="comment-form">
-          <form id="myForm" action="#" method="POST" class="comment-form__form container-fluid form-back">
+          <form id="myForm" action="#" method="POST"
+            class="comment-form__form container-fluid form-back needs-validation" novalidate>
             {% csrf_token %}
-            <div class="comment-form__form-row row">
-              <div class="col-md-6 mb-2 wow animated fadeInUp" data-wow-delay="0.1s" data-wow-duration="1500ms">
-                <div class="form-group comment-form__form-input-box">
-                  <label for="FirstName">First Name</label>
-                  <input type="text" class="form-control" id="FirstName" name="FirstName" required>
-                </div>
-              </div>
-              <div class="col-md-6 mb-2 wow animated fadeInUp" data-wow-delay="0.1s" data-wow-duration="1500ms">
-                <div class="form-group comment-form__form-input-box">
-                  <label for="LastName">Last Name</label>
-                  <input type="text" class="form-control" id="LastName" name="LastName" required>
-                </div>
-              </div>
-            </div>
-            <div class="col-md-12 mb-2 wow animated fadeInUp" data-wow-delay="0.1s" data-wow-duration="1500ms">
-              <div class="form-group">
-                <label for="Email">Email</label>
-                <input type="email" class="form-control" id="Email" name="Email" required>
-              </div>
-            </div>
-            <div class="col-md-12 mb-2 wow animated fadeInUp" data-wow-delay="0.1s" data-wow-duration="1500ms">
-              <label class="fw-bold text-dark">Services Interested In:</label><br>
-              <div class="row g-2 mt-1">
-                <div class="col-md-6 wow animated fadeInUp" data-wow-delay="0.1s" data-wow-duration="1500ms">
-                  <div class="form-group">
-                    <div class="form-check mb-2">
-                      <input class="form-check-input me-2" type="checkbox" id="contact_sol1" name="ServicesInterestedIncontact" value="Branding">
-                      <label class="form-check-label" for="contact_sol1">Branding</label>
-                    </div>
-                    <div class="form-check mb-2">
-                      <input class="form-check-input me-2" type="checkbox" id="contact_sol2" name="ServicesInterestedIncontact" value="Digital Marketing">
-                      <label class="form-check-label" for="contact_sol2">Digital Marketing</label>
-                    </div>
-                    <div class="form-check mb-2">
-                      <input class="form-check-input me-2" type="checkbox" id="contact_sol3" name="ServicesInterestedIncontact" value="WhatsApp Marketing">
-                      <label class="form-check-label" for="contact_sol3">WhatsApp Marketing</label>
-                    </div>
-                    <div class="form-check mb-2">
-                      <input class="form-check-input me-2" type="checkbox" id="contact_sol4" name="ServicesInterestedIncontact" value="Design & Development">
-                      <label class="form-check-label" for="contact_sol4">Design & Development</label>
-                    </div>
-                    <div class="form-check mb-2">
-                      <input class="form-check-input me-2" type="checkbox" id="contact_sol5" name="ServicesInterestedIncontact" value="Mobile Application Development">
-                      <label class="form-check-label" for="contact_sol5">Mobile Application Development</label>
-                    </div>
+
+            <!-- ================= STEP 1: NAME, PHONE, EMAIL ================= -->
+            <div id="contactStep1" class="contact-step-section">
+              <div class="comment-form__form-row row">
+                <div class="col-md-6 mb-2 wow animated fadeInUp" data-wow-delay="0.1s" data-wow-duration="1500ms">
+                  <div class="form-group comment-form__form-input-box">
+                    <label for="FirstName">First Name <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="FirstName" name="FirstName" placeholder="First Name"
+                      required>
+                    <div class="invalid-feedback" style="font-size: 12px;">Please enter your first name.</div>
                   </div>
                 </div>
-                <div class="col-md-6 wow animated fadeInUp" data-wow-delay="0.1s" data-wow-duration="1500ms">
-                  <div class="form-group">
-                    <div class="form-check mb-2">
-                      <input class="form-check-input me-2" type="checkbox" id="contact_sol6" name="ServicesInterestedIncontact" value="SEO Optimization">
-                      <label class="form-check-label" for="contact_sol6">SEO Optimization</label>
-                    </div>
-                    <div class="form-check mb-2">
-                      <input class="form-check-input me-2" type="checkbox" id="contact_sol7" name="ServicesInterestedIncontact" value="Product & Video Shoot">
-                      <label class="form-check-label" for="contact_sol7">Product & Video Shoot</label>
-                    </div>
-                    <div class="form-check mb-2">
-                      <input class="form-check-input me-2" type="checkbox" id="contact_sol8" name="ServicesInterestedIncontact" value="3PL Listing">
-                      <label class="form-check-label" for="contact_sol8">3PL Listing</label>
-                    </div>
-                    <div class="form-check mb-2">
-                      <input class="form-check-input me-2" type="checkbox" id="contact_sol9" name="ServicesInterestedIncontact" value="Quick Commerce">
-                      <label class="form-check-label" for="contact_sol9">Quick Commerce</label>
-                    </div>
-                    <div class="form-check mb-2">
-                      <input class="form-check-input me-2" type="checkbox" id="contact_sol10" name="ServicesInterestedIncontact" value="Performance Marketing">
-                      <label class="form-check-label" for="contact_sol10">Performance Marketing</label>
-                    </div>
+                <div class="col-md-6 mb-2 wow animated fadeInUp" data-wow-delay="0.1s" data-wow-duration="1500ms">
+                  <div class="form-group comment-form__form-input-box">
+                    <label for="LastName">Last Name</label>
+                    <input type="text" class="form-control" id="LastName" name="LastName" placeholder="Last Name">
                   </div>
                 </div>
               </div>
-            </div>
-            <div class="col-md-12 mb-2 wow animated fadeInUp" data-wow-delay="0.1s" data-wow-duration="1500ms">
-              <div class="form-group">
-                <label for="Message">Message</label>
-                <textarea class="form-control" required id="Message" name="Message" rows="3"></textarea>
+              <div class="comment-form__form-row row">
+                <div class="col-md-6 mb-2 wow animated fadeInUp" data-wow-delay="0.1s" data-wow-duration="1500ms">
+                  <div class="form-group comment-form__form-input-box">
+                    <label for="Phone">Phone Number <span class="text-danger">*</span></label>
+                    <input type="tel" class="form-control" id="Phone" name="Phone" inputmode="numeric" maxlength="10"
+                      pattern="^[0-9]{10}$" placeholder="Phone number" required>
+                    <div class="invalid-feedback" style="font-size: 12px;">Please enter a valid 10-digit mobile number.</div>
+                  </div>
+                </div>
+                <div class="col-md-6 mb-2 wow animated fadeInUp" data-wow-delay="0.1s" data-wow-duration="1500ms">
+                  <div class="form-group comment-form__form-input-box">
+                    <label for="Email">Email <span class="text-danger">*</span></label>
+                    <input type="email" class="form-control" id="Email" name="Email" placeholder="Email" required>
+                    <div class="invalid-feedback" style="font-size: 12px;">Please enter a valid email address (e.g.,
+                      name@example.com).</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 1 Bottom Action Bar: Next Button (Right) -->
+              <div class="d-flex justify-content-end mt-4 pt-3 border-top"
+                style="border-color: rgba(0, 0, 0, 0.1) !important;">
+                <button type="button" id="contactNextToStep2Btn"
+                  class="digihub-btn digihub-btn--secondary btn btn-sm px-4 py-2"
+                  style="font-size: 14px;">
+                  Next <i class="fas fa-arrow-right ms-1"></i>
+                </button>
               </div>
             </div>
-            <!-- Sequential 2-Step Security Verification -->
-            <div class="col-md-12 mb-3 wow animated fadeInUp" data-wow-delay="0.1s" data-wow-duration="1500ms">
-              <div class="anti-spam-security-container p-3 border rounded bg-light">
-                <div class="d-flex align-items-center justify-content-between mb-2 pb-2 border-bottom">
-                  <span class="fw-bold text-dark" style="font-size:13px; font-weight:700; color:#0f172a;">
-                    <i class="fas fa-shield-alt text-primary me-1" style="color:#0284c7;"></i> 2-Step Security Verification
-                  </span>
-                  <button type="button" class="btn btn-sm btn-link text-decoration-none p-0 refresh-all-btn" title="Refresh Security Verification" style="font-size:12px; color:#64748b;">
-                    <i class="fas fa-sync-alt me-1"></i> Reset
+
+            <!-- ================= STEP 2: PURPOSE OF ENQUIRY ================= -->
+            <div id="contactStep2" class="contact-step-section" style="display: none;">
+              <h5 class="fw-bold mb-3 text-dark border-bottom pb-2"
+                style="font-size: 16px; border-color: #cbd5e1 !important;">Purpose of enquiry</h5>
+
+              <!-- Slide down dropdown options -->
+              <div class="mb-3">
+                <label for="contactPurposeOfEnquirySelect" class="form-label fw-semibold text-dark"
+                  style="font-size: 13px;">Select Purpose <span class="text-danger">*</span></label>
+                <select id="contactPurposeOfEnquirySelect" name="purposeOfEnquiry"
+                  class="form-select shadow-sm"
+                  style="font-size: 14px; height: 44px; border-radius: 8px; border: 1px solid #cbd5e1; background-color: #ffffff;"
+                  required>
+                  <option value="" disabled selected>-- Select Purpose --</option>
+                  <option value="Service Enquiry">1. Service Enquiry</option>
+                  <option value="Collaboration">2. Collaboration</option>
+                </select>
+                <div class="invalid-feedback" style="font-size: 12px;">Please select a purpose.</div>
+              </div>
+
+              <!-- Option 1: Service Enquiry -> Solutions section -->
+              <div id="contactServiceEnquirySection" class="mb-3 p-3 rounded shadow-sm"
+                style="display: none; background: #ffffff; border: 1px solid #e2e8f0;">
+                <label class="fw-bold text-dark mb-2 d-block"
+                  style="font-size: 13px; color: #0f172a;">Select Solutions / Services:</label>
+                <div class="row g-2">
+                  <div class="col-md-6">
+                    <div class="form-check mb-2 d-flex align-items-center">
+                      <input class="form-check-input me-2" type="checkbox" id="contact_sol1"
+                        name="ServicesInterestedIncontact" value="Branding">
+                      <label class="form-check-label text-dark" style="font-size: 13px;"
+                        for="contact_sol1">Branding</label>
+                    </div>
+                    <div class="form-check mb-2 d-flex align-items-center">
+                      <input class="form-check-input me-2" type="checkbox" id="contact_sol2"
+                        name="ServicesInterestedIncontact" value="Digital Marketing">
+                      <label class="form-check-label text-dark" style="font-size: 13px;"
+                        for="contact_sol2">Digital Marketing</label>
+                    </div>
+                    <div class="form-check mb-2 d-flex align-items-center">
+                      <input class="form-check-input me-2" type="checkbox" id="contact_sol3"
+                        name="ServicesInterestedIncontact" value="WhatsApp Marketing">
+                      <label class="form-check-label text-dark" style="font-size: 13px;"
+                        for="contact_sol3">WhatsApp Marketing</label>
+                    </div>
+                    <div class="form-check mb-2 d-flex align-items-center">
+                      <input class="form-check-input me-2" type="checkbox" id="contact_sol4"
+                        name="ServicesInterestedIncontact" value="Design & Development">
+                      <label class="form-check-label text-dark" style="font-size: 13px;"
+                        for="contact_sol4">Design & Development</label>
+                    </div>
+                    <div class="form-check mb-2 d-flex align-items-center">
+                      <input class="form-check-input me-2" type="checkbox" id="contact_sol5"
+                        name="ServicesInterestedIncontact" value="Mobile Application Development">
+                      <label class="form-check-label text-dark" style="font-size: 13px;"
+                        for="contact_sol5">Mobile Application Development</label>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="form-check mb-2 d-flex align-items-center">
+                      <input class="form-check-input me-2" type="checkbox" id="contact_sol6"
+                        name="ServicesInterestedIncontact" value="SEO Optimization">
+                      <label class="form-check-label text-dark" style="font-size: 13px;"
+                        for="contact_sol6">SEO Optimization</label>
+                    </div>
+                    <div class="form-check mb-2 d-flex align-items-center">
+                      <input class="form-check-input me-2" type="checkbox" id="contact_sol7"
+                        name="ServicesInterestedIncontact" value="Product & Video Shoot">
+                      <label class="form-check-label text-dark" style="font-size: 13px;"
+                        for="contact_sol7">Product & Video Shoot</label>
+                    </div>
+                    <div class="form-check mb-2 d-flex align-items-center">
+                      <input class="form-check-input me-2" type="checkbox" id="contact_sol8"
+                        name="ServicesInterestedIncontact" value="3PL Listing">
+                      <label class="form-check-label text-dark" style="font-size: 13px;"
+                        for="contact_sol8">3PL Listing</label>
+                    </div>
+                    <div class="form-check mb-2 d-flex align-items-center">
+                      <input class="form-check-input me-2" type="checkbox" id="contact_sol9"
+                        name="ServicesInterestedIncontact" value="Quick Commerce">
+                      <label class="form-check-label text-dark" style="font-size: 13px;"
+                        for="contact_sol9">Quick Commerce</label>
+                    </div>
+                    <div class="form-check mb-2 d-flex align-items-center">
+                      <input class="form-check-input me-2" type="checkbox" id="contact_sol10"
+                        name="ServicesInterestedIncontact" value="Performance Marketing">
+                      <label class="form-check-label text-dark" style="font-size: 13px;"
+                        for="contact_sol10">Performance Marketing</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Enter your message section (shown for both Service Enquiry & Collaboration) -->
+              <div id="contactMessageSection" class="mb-3" style="display: none;">
+                <label for="Message" class="form-label fw-semibold text-dark" style="font-size: 13px;">Enter your
+                  message</label>
+                <textarea class="form-control" id="Message" name="Message" rows="3"
+                  placeholder="Enter your message"></textarea>
+              </div>
+
+              <!-- Sequential 2-Step Security Verification -->
+              <div class="mb-3">
+                <div class="anti-spam-security-container p-3 border rounded bg-light">
+                  <div class="d-flex align-items-center justify-content-between mb-2 pb-2 border-bottom">
+                    <span class="fw-bold text-dark" style="font-size:13px; font-weight:700; color:#0f172a;">
+                      <i class="fas fa-shield-alt text-primary me-1" style="color:#0284c7;"></i> 2-Step Security
+                      Verification
+                    </span>
+                    <button type="button" class="btn btn-sm btn-link text-decoration-none p-0 refresh-all-btn"
+                      title="Refresh Security Verification" style="font-size:12px; color:#64748b;">
+                      <i class="fas fa-sync-alt me-1"></i> Reset
+                    </button>
+                  </div>
+
+                  <!-- Step 1: Security Question (Math Problem) -->
+                  <div class="step1-box mb-2 p-2 rounded" style="background:#ffffff; border:1px solid #e2e8f0;">
+                    <div class="d-flex align-items-center mb-1">
+                      <span class="step1-status-badge badge bg-primary me-2"
+                        style="background:#0284c7!important; color:#ffffff; font-size:11px; padding:4px 8px;">Step 1 of
+                        2</span>
+                      <label class="form-label mb-0 fw-semibold" style="font-size:12px; color:#1e293b;">
+                        Security Question: <span class="math-question-text text-danger fw-bold"></span>
+                      </label>
+                    </div>
+                    <input type="number" name="math_answer" class="form-control math-answer-input mt-1"
+                      placeholder="Enter calculation answer" required autocomplete="off"
+                      style="font-size:13px; height:36px; border-radius:6px;">
+                    <input type="hidden" name="math_num1" class="math-num1-input">
+                    <input type="hidden" name="math_num2" class="math-num2-input">
+                  </div>
+
+                  <!-- Step 2: Visual Security Code CAPTCHA (Unlocked after Step 1) -->
+                  <div class="step2-box mb-2 p-2 rounded"
+                    style="display:none; background:#ffffff; border:1px solid #e2e8f0;">
+                    <div class="d-flex align-items-center mb-2">
+                      <span class="step2-status-badge badge bg-secondary me-2"
+                        style="font-size:11px; padding:4px 8px;">Step 2 of 2</span>
+                      <label class="form-label mb-0 fw-semibold" style="font-size:12px; color:#1e293b;">
+                        Enter Security Code Below:
+                      </label>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-between mb-2 p-2 rounded"
+                      style="background:#0f172a; border:1px solid #334155;">
+                      <span class="captcha-code-text"
+                        style="color:#38bdf8; font-weight:800; font-family:monospace; letter-spacing:4px; font-size:18px; user-select:none;"></span>
+                      <span class="text-muted" style="font-size:11px;">Case-Insensitive</span>
+                    </div>
+                    <input type="text" name="captcha_input" class="form-control captcha-input-field"
+                      placeholder="Type 5-character code" required autocomplete="off"
+                      style="font-size:13px; height:36px; border-radius:6px; text-transform:uppercase; letter-spacing:1px;">
+                    <input type="hidden" name="captcha_expected" class="captcha-expected-input">
+                  </div>
+
+                  <div class="anti-spam-success-msg text-success mt-2 fw-bold" style="display:none; font-size:12px;">
+                    <i class="fas fa-check-circle me-1"></i> Both security verifications passed! Submit button unlocked.
+                  </div>
+
+                  <div class="anti-spam-error-msg text-danger mt-2 fw-bold" style="display:none; font-size:12px;">
+                    <i class="fas fa-exclamation-circle me-1"></i> <span class="error-text">Verification failed.</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Side-by-Side Bottom Buttons Row -->
+              <div id="contactStep2ButtonsRow" class="row g-2 align-items-center mt-3 pt-3 border-top"
+                style="border-color: rgba(0, 0, 0, 0.1) !important; margin-left: 0; margin-right: 0;">
+                <div class="col-6 ps-0 pe-1">
+                  <button type="button" id="contactBackToStep1Btn"
+                    class="btn btn-outline-secondary w-100 py-2 d-flex align-items-center justify-content-center contact-back-btn"
+                    style="font-size: 14px; border-radius: 6px; font-weight: 600; height: 44px; background-color: #ffffff; color: #334155; border-color: #cbd5e1;">
+                    <i class="fas fa-arrow-left me-1"></i> Back
                   </button>
                 </div>
-
-                <!-- Step 1: Security Question (Math Problem) -->
-                <div class="step1-box mb-2 p-2 rounded" style="background:#ffffff; border:1px solid #e2e8f0;">
-                  <div class="d-flex align-items-center mb-1">
-                    <span class="step1-status-badge badge bg-primary me-2" style="background:#0284c7!important; color:#ffffff; font-size:11px; padding:4px 8px;">Step 1 of 2</span>
-                    <label class="form-label mb-0 fw-semibold" style="font-size:12px; color:#1e293b;">
-                      Security Question: <span class="math-question-text text-danger fw-bold"></span>
-                    </label>
-                  </div>
-                  <input type="number" name="math_answer" class="form-control math-answer-input mt-1" placeholder="Enter calculation answer" required autocomplete="off" style="font-size:13px; height:36px; border-radius:6px;">
-                  <input type="hidden" name="math_num1" class="math-num1-input">
-                  <input type="hidden" name="math_num2" class="math-num2-input">
-                </div>
-
-                <!-- Step 2: Visual Security Code CAPTCHA (Unlocked after Step 1) -->
-                <div class="step2-box mb-2 p-2 rounded" style="display:none; background:#ffffff; border:1px solid #e2e8f0;">
-                  <div class="d-flex align-items-center mb-2">
-                    <span class="step2-status-badge badge bg-secondary me-2" style="font-size:11px; padding:4px 8px;">Step 2 of 2</span>
-                    <label class="form-label mb-0 fw-semibold" style="font-size:12px; color:#1e293b;">
-                      Enter Security Code Below:
-                    </label>
-                  </div>
-                  <div class="d-flex align-items-center justify-content-between mb-2 p-2 rounded" style="background:#0f172a; border:1px solid #334155;">
-                    <span class="captcha-code-text" style="color:#38bdf8; font-weight:800; font-family:monospace; letter-spacing:4px; font-size:18px; user-select:none;"></span>
-                    <span class="text-muted" style="font-size:11px;">Case-Insensitive</span>
-                  </div>
-                  <input type="text" name="captcha_input" class="form-control captcha-input-field" placeholder="Type 5-character code" required autocomplete="off" style="font-size:13px; height:36px; border-radius:6px; text-transform:uppercase; letter-spacing:1px;">
-                  <input type="hidden" name="captcha_expected" class="captcha-expected-input">
-                </div>
-
-                <div class="anti-spam-success-msg text-success mt-2 fw-bold" style="display:none; font-size:12px;">
-                  <i class="fas fa-check-circle me-1"></i> Both security verifications passed! Submit button unlocked.
-                </div>
-
-                <div class="anti-spam-error-msg text-danger mt-2 fw-bold" style="display:none; font-size:12px;">
-                  <i class="fas fa-exclamation-circle me-1"></i> <span class="error-text">Verification failed.</span>
+                <div class="col-6 ps-1 pe-0">
+                  <button type="submit" id="submitBtn"
+                    class="comment-form__form-btn btn digihub-btn digihub-btn--secondary w-100 py-2 d-flex align-items-center justify-content-center"
+                    style="font-size: 14px; margin: 0 !important; height: 44px;">
+                    Submit
+                  </button>
                 </div>
               </div>
             </div>
-
-
-
-            {% comment %} <div class="form-check">
-              <input type="checkbox" class="form-check-input" id="TermsAndConditions" name="TermsAndConditions"
-                required>
-              <label class="form-check-label" for="TermsAndConditions">I agree to the Terms and Conditions</label>
-            </div> {% endcomment %}
-            <button type="submit" id="submitBtn"
-              class="comment-form__form-btn digihub-btn digihub-btn--secondary mt-3">Submit</button>
           </form>
         </div>
         <div class="loading" style="display: none;">Loading...</div>
         <div class="error-message" style="display: none; color: red;">Error submitting the form.</div>
         <div class="sent-message" style="display: none; color: green;">Your message has been sent successfully!</div>
       </div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const contactForm = document.getElementById("myForm");
+    const step1 = document.getElementById("contactStep1");
+    const step2 = document.getElementById("contactStep2");
+    const nextBtn = document.getElementById("contactNextToStep2Btn");
+    const backBtn = document.getElementById("contactBackToStep1Btn");
+    const purposeSelect = document.getElementById("contactPurposeOfEnquirySelect");
+    const serviceSection = document.getElementById("contactServiceEnquirySection");
+    const messageSection = document.getElementById("contactMessageSection");
+
+    function clearStep2Services() {
+      if (!serviceSection) return;
+      serviceSection.querySelectorAll('input[type="checkbox"]').forEach(function (cb) {
+        cb.checked = false;
+      });
+    }
+
+    function resetContactToStep1() {
+      if (step1 && step2) {
+        step1.style.display = "block";
+        step2.style.display = "none";
+      }
+      if (purposeSelect) {
+        purposeSelect.value = "";
+        purposeSelect.classList.remove("is-invalid", "is-valid");
+      }
+      if (serviceSection) serviceSection.style.display = "none";
+      if (messageSection) messageSection.style.display = "none";
+      clearStep2Services();
+    }
+
+    if (step1 && nextBtn) {
+      step1.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" && e.target && e.target.tagName === "INPUT") {
+          e.preventDefault();
+          nextBtn.click();
+        }
+      });
+
+      nextBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        const firstNameInput = document.getElementById("FirstName");
+        const lastNameInput = document.getElementById("LastName");
+        const phoneInput = document.getElementById("Phone");
+        const emailInput = document.getElementById("Email");
+
+        let valid = true;
+
+        if (lastNameInput && lastNameInput.value) {
+          lastNameInput.value = lastNameInput.value.trim();
+        }
+
+        if (firstNameInput) {
+          firstNameInput.value = firstNameInput.value.trim();
+          const nameBox = firstNameInput.closest(".form-group, .mb-2");
+          const nameFb = nameBox ? nameBox.querySelector(".invalid-feedback") : null;
+          if (!firstNameInput.value) {
+            firstNameInput.classList.remove("is-valid");
+            firstNameInput.classList.add("is-invalid");
+            if (nameFb) nameFb.style.display = "block";
+            valid = false;
+          } else {
+            firstNameInput.classList.remove("is-invalid");
+            firstNameInput.classList.add("is-valid");
+            if (nameFb) nameFb.style.display = "";
+          }
+        }
+
+        if (phoneInput) {
+          const phoneOk = window.DT7FormValidator
+            ? window.DT7FormValidator.validateMobileInput(phoneInput, true)
+            : /^\d{10}$/.test(phoneInput.value.trim());
+          if (!phoneOk) valid = false;
+        }
+
+        if (emailInput) {
+          const emailOk = window.DT7FormValidator
+            ? window.DT7FormValidator.validateEmailInput(emailInput, true)
+            : (emailInput.checkValidity() && emailInput.value.trim() !== "");
+          if (!emailOk) valid = false;
+        }
+
+        if (!valid) {
+          const firstBad = step1.querySelector(".is-invalid");
+          if (firstBad && typeof firstBad.focus === "function") firstBad.focus();
+          return;
+        }
+
+        if (step1 && step2) {
+          step1.style.display = "none";
+          step2.style.display = "block";
+        }
+      });
+    }
+
+    if (backBtn) {
+      backBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        if (step1 && step2) {
+          step1.style.display = "block";
+          step2.style.display = "none";
+        }
+      });
+    }
+
+    if (purposeSelect) {
+      purposeSelect.addEventListener("change", function () {
+        const selectedVal = this.value;
+        if (selectedVal === "Service Enquiry") {
+          if (serviceSection) serviceSection.style.display = "block";
+          if (messageSection) messageSection.style.display = "block";
+        } else if (selectedVal === "Collaboration") {
+          if (serviceSection) serviceSection.style.display = "none";
+          clearStep2Services();
+          if (messageSection) messageSection.style.display = "block";
+        } else {
+          if (serviceSection) serviceSection.style.display = "none";
+          clearStep2Services();
+          if (messageSection) messageSection.style.display = "none";
+        }
+      });
+    }
+
+    if (contactForm) {
+      contactForm.addEventListener("reset", function () {
+        setTimeout(resetContactToStep1, 0);
+      });
+    }
+  });
+</script>
     </div>
   </div>
 </section>
@@ -244,7 +470,7 @@
                   </a> -->
           <div class="blog-one__info-box locations">
             <h3 class="blog-one__title">Guntur</h3>
-            <p><i class="fas fa-phone-alt"></i> +91 738 249 4888</p>
+            <p><i class="fas fa-phone-alt"></i> +91 83282 10141</p>
             <p><i class="fas fa-map-marker-alt"></i> First Floor, D.NO. 2-126/1, Zero line, Lakshmipuram, Chandramouli
               Nagar, Guntur, Andhra Pradesh 522006</p>
             <a href="https://maps.app.goo.gl/8nDTRT6E9TqCc2DY6" target="_blank"
@@ -267,7 +493,7 @@
           </a>
           <div class="blog-one__info-box locations">
             <h3 class="blog-one__title">Guntur</h3>
-            <p><i class="fas fa-phone-alt"></i> +91 738 249 4888</p>
+            <p><i class="fas fa-phone-alt"></i> +91 83282 10141</p>
             <p><i class="fas fa-map-marker-alt"></i> First Floor, D.NO. 2-126/1, Zero line, Lakshmipuram, Chandramouli
               Nagar, Guntur, Andhra Pradesh 522006</p>
             <a href="https://maps.app.goo.gl/8nDTRT6E9TqCc2DY6" target="_blank"
@@ -283,4 +509,4 @@
 
 
 
-{% endblock %}
+{% endblock %}

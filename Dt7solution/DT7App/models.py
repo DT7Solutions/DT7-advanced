@@ -10,6 +10,7 @@ class FormsData(models.Model):
     
     Name = models.CharField(max_length=100)
     email = models.EmailField()
+    phone = models.CharField(blank=True, default="", max_length=20)
     services_interested = models.TextField()
     message = models.TextField()
     terms_and_conditions = models.TextField()
@@ -129,7 +130,7 @@ class JobPost(models.Model):
 class JobApplication(models.Model):
     full_name = models.CharField(max_length=200)
     email = models.EmailField()
-    phone = models.CharField(max_length=13,null=True,default="")
+    phone = models.CharField(max_length=20, null=True, default="")
     message = models.TextField()
     resume = models.FileField(upload_to='resumes/')
     job_title = models.CharField(max_length=250)
@@ -198,4 +199,4 @@ class SpamSubmissionLog(models.Model):
     def __str__(self):
         return f"Blocked {self.form_name} from {self.email or self.ip_address} ({self.reason})"
 
-
+
